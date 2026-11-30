@@ -16,13 +16,14 @@
 (function (root, factory) {
   var core = factory(typeof module === 'object' && module.exports ? require('./workspace-core.js') : root.WorkspaceCore,
     typeof module === 'object' && module.exports ? require('./workspace-examples.js') : root.WorkspaceExample,
-    typeof module === 'object' && module.exports ? require('./collaboration-core.js') : root.CollaborationCore);
+    typeof module === 'object' && module.exports ? require('./collaboration-core.js') : root.CollaborationCore,
+    typeof module === 'object' && module.exports ? require('./planner-model.js') : root.PlannerModel);
   if (typeof module === 'object' && module.exports) module.exports = core;
   else root.ProjectCore = core;
-})(typeof window !== 'undefined' ? window : globalThis, function (Workspace, workspaceExample, Collaboration) {
+})(typeof window !== 'undefined' ? window : globalThis, function (Workspace, workspaceExample, Collaboration, Planner) {
   var FORMAT = 'msteams-personas/project';
   var PROJECT_VERSION = 1;
-  var CAPABILITY_VERSION = 6;
+  var CAPABILITY_VERSION = 8;
   var RENDERER_VERSION = 'v3';
   var MAX_INPUT = 200 * 1024;
   var ID = /^[a-z][a-z0-9-]{0,39}$/;
@@ -43,8 +44,10 @@
       },
       planner: {
         label: 'Planner: gemeinsames Board', renderer: 'planner', needs: ['team', 'state'],
-        budgets: { team: 40, taskTitle: 60, bucket: 24, tasks: 8 }
+        budgets: { team: 40, taskTitle: 60, bucket: 24, tasks: 8 },
+        views: ['board', 'grid', 'schedule', 'charts'], groupBy: ['bucket', 'progress', 'owner'], viewsMinCapabilityVersion: 8
       },
+      'planner-placement': {label:'Prinzip: Wo gehört der Plan hin?',renderer:'principle:planner-placement',minCapabilityVersion:8,needs:['plannerPlans','plan','viewer','state'],budgets:{team:40}},
       'planner-task': {
         label: 'Planner: Aufgabendetails', renderer: 'plantask', minCapabilityVersion: 3, needs: ['team', 'state', 'task'],
         budgets: { team: 40, notes: 240, checklist: 5, checklistText: 70, commentText: 180 }
@@ -186,7 +189,7 @@
     if (!isObj(p)) { err('not-object', '', 'Das Projekt ist kein JSON-Objekt.'); return { ok: false, errors: errors, warnings: warnings }; }
     if (p.format !== FORMAT) err('format', 'format', 'Unbekanntes Format. Erwartet: «' + FORMAT + '».');
     if (p.projectVersion !== PROJECT_VERSION) err('project-version', 'projectVersion', 'Projektversion ' + JSON.stringify(p.projectVersion) + ' wird nicht unterstützt (erwartet ' + PROJECT_VERSION + ').');
-    if (![1, 2, 3, 4, 5, CAPABILITY_VERSION].includes(p.capabilityVersion)) err('capability-version', 'capabilityVersion', 'Fähigkeitsversion ' + JSON.stringify(p.capabilityVersion) + ' wird nicht unterstützt (erwartet 1 bis ' + CAPABILITY_VERSION + ').');
+    if (!Number.isInteger(p.capabilityVersion) || p.capabilityVersion < 1 || p.capabilityVersion > CAPABILITY_VERSION) err('capability-version', 'capabilityVersion', 'Fähigkeitsversion ' + JSON.stringify(p.capabilityVersion) + ' wird nicht unterstützt (erwartet 1 bis ' + CAPABILITY_VERSION + ').');
     var meta = p.meta;
     if (!isObj(meta)) { err('meta', 'meta', 'Angaben zur Abfolge («meta») fehlen oder sind kein Objekt.'); meta = {}; }
     reqStr(meta, 'title', 'meta', 'meta-title', 'Die Abfolge braucht einen Titel.');
@@ -275,12 +278,13 @@
     });
     Workspace.check(p, err);
     Collaboration.check(p, err);
+    Planner.check(p, err, warn);
     scenes.forEach(function (e) {
       var sc = e.x, path = 'scenes[' + e.i + ']', prof = str(sc.profile) && Object.prototype.hasOwnProperty.call(CAPABILITIES.profiles, sc.profile) ? CAPABILITIES.profiles[sc.profile] : null;
       if (!prof) { err('unknown-profile', path + '.profile', 'Szene «' + diagnosticText(sc.id) + '»: Ansicht «' + diagnosticText(sc.profile) + '» wird nicht unterstützt. Möglich: ' + Object.keys(CAPABILITIES.profiles).join(', ') + '.'); return; }
       if (sc.profile === 'teams-chat' && p.capabilityVersion === 1) err('profile-version', path + '.profile', 'Teams: Chat zu zweit braucht capabilityVersion 2.');
       if (['todo', 'planner-task'].indexOf(sc.profile) >= 0 && p.capabilityVersion < 3) err('profile-version', path + '.profile', prof.label + ' braucht capabilityVersion 3.');
-      if (Workspace.isProfile(sc.profile) || Collaboration.isProfile(sc.profile)) return;
+      if (Workspace.isProfile(sc.profile) || Collaboration.isProfile(sc.profile) || sc.profile === 'planner-placement') return;
       var B = prof.budgets;
       reqStr(sc, 'team', path, 'scene-team', 'Szene «' + diagnosticText(sc.id) + '» braucht einen Teamnamen.');
       if (len(sc.team) > B.team) warn('long', path + '.team', 'Teamname ist länger als ' + B.team + ' Zeichen.');
@@ -328,12 +332,13 @@
       }
       if (['planner', 'planner-task', 'todo'].indexOf(sc.profile) >= 0) {
         if (STATE_IDS.indexOf(sc.state) < 0 || !S[sc.state]) err('unknown-state', path + '.state', 'Planner-Szene «' + diagnosticText(sc.id) + '»: Zustand «' + diagnosticText(sc.state) + '» fehlt. Möglich: «before» oder «after».');
-        else if (sc.profile === 'planner' && !planTasks(p, sc.state).length) warn('empty-plan', path + '.state', 'Im Zustand «' + diagnosticText(sc.state) + '» steht keine Aufgabe im gemeinsamen Plan.');
+        else if (sc.profile === 'planner' && !(sc.plan ? Planner.tasks(p,sc.state,sc.plan) : planTasks(p, sc.state)).length) warn('empty-plan', path + '.state', 'Im Zustand «' + diagnosticText(sc.state) + '» steht keine Aufgabe im gewählten Plan.');
       }
       if (sc.profile === 'planner-task') {
         var snapshot = stateOf(p, sc.state), entry = snapshot && isObj(snapshot.tasks) && str(sc.task) && snapshot.tasks[sc.task];
         if (!str(sc.task) || !Object.prototype.hasOwnProperty.call(T, sc.task)) err('unknown-task', path + '.task', 'Aufgabendetails: eine vorhandene Aufgaben-ID in «task» wählen.');
         else if (!isObj(entry) || entry.list !== 'plan') err('detail-task-state', path + '.task', 'Aufgabendetails: die Aufgabe muss im gewählten Zustand im gemeinsamen Plan stehen.');
+        else if (sc.plan && entry.planId !== sc.plan) err('detail-task-plan',path+'.task','Die Aufgabe gehört nicht zum gewählten Plan.');
         else if (!entry.owner) err('detail-task-owner', path + '.task', 'Aufgabendetails: der Aufgabe im gewählten Zustand eine Person zuweisen.');
       }
       if (sc.profile === 'todo') {
@@ -474,8 +479,15 @@
       })
     } : null;
     var after = sc.state || sc.after;
-    function taskView(t) { return Object.assign({}, t, { due: t.due || '', bucket: t.bucket || 'Aufgaben', done: t.progress ? t.progress === 'completed' : !!t.done }); }
-    var tasks = planTasks(p, after).map(taskView);
+    function taskView(t) {
+      var view = Object.assign({}, t, { due: t.dueDate ? t.dueDate.slice(8,10)+'.'+t.dueDate.slice(5,7)+'.' : (t.due || ''), bucket: t.bucket || 'Aufgaben', done: t.progress ? t.progress === 'completed' : !!t.done });
+      if (t.documentIds) view.attachments = t.documentIds.map(function (id) { return { id: id, name: D[id].name }; });
+      return view;
+    }
+    var planContext = sc.plan ? Planner.context(p,sc) : null;
+    var tasks = (planContext ? Planner.tasks(p,after,sc.plan) : planTasks(p, after)).map(taskView);
+    var plannerView = (sc.profile === 'planner' || sc.profile === 'planner-placement') && (sc.view || planContext) ? { view: sc.view || 'board', groupBy: sc.groupBy || 'bucket', filterOwner: sc.filterOwner || null, asOf: sc.asOf || null, calendarMonth: sc.calendarMonth || null, surface: sc.surface || 'web' } : null;
+    if (plannerView) tasks = Planner.select(tasks, sc);
     var taskDetail = null, todo = null;
     if (sc.profile === 'planner-task') {
       var selected = tasks.filter(function (t) { return t.id === sc.task; })[0];
@@ -506,15 +518,15 @@
         sharedLabel: 'Plan ' + sc.team, exactBefore: true
       };
     }
-    var members = people.map(function (x) { return x.id; });
+    var members = planContext ? planContext.members : people.map(function (x) { return x.id; });
     return {
       id: p.meta.id || 'projekt', project: true, complete: true, personal: false,
       title: p.meta.title, assumptions: p.meta.assumptions || [], persona: '', friction: '', usecases: [], collection: 'projekt',
       world: { id: p.meta.id || 'projekt', name: p.meta.organisation || '' },
       scenario: { id: sc.id, name: p.meta.title }, variant: null, variants: [],
       people: people, person: function (pid) { return byId[pid] || { id: pid, name: P[pid] ? P[pid].name : '?', role: '' }; },
-      team: sc.team, teamOriginal: sc.team,
-      scene: { personal: false, team: sc.team, teamNote: '', active: sc.channel || 'Allgemein', channels: [sc.channel || 'Allgemein'], members: members, posts: posts, files: [], tasks: tasks, outside: [], notes: notes },
+      team: planContext ? planContext.plan.name : sc.team, teamOriginal: sc.team, plannerView: plannerView, plannerContext: planContext,
+      scene: { personal: false, viewer: sc.viewer, team: sc.team, teamNote: '', active: planContext && planContext.channel ? planContext.channel.name : sc.channel || 'Allgemein', channels: planContext && planContext.team ? planContext.channels.map(function(c){return c.name;}) : [sc.channel || 'Allgemein'], members: members, posts: posts, files: [], tasks: tasks, outside: [], notes: notes },
       principles: principles, story: null, tools: (chat ? ['teams', 'chat', 'planner'] : ['teams', 'planner']).concat(taskDetail ? ['plantask'] : [], todo ? ['todo'] : []), taskDetail: taskDetail, chat: chat, todo: todo, ai: null,
       fill: function (x) { return x == null ? '' : String(x); }, legacyHref: null
     };
@@ -524,6 +536,7 @@
     var sl = p.slides[slideIndex], sc = sl && idx(p.scenes)[sl.scene]; if (!sc) return null;
     if (Collaboration.isProfile(sc.profile)) return { params: {}, kind: 'collaboration', meta: null };
     if (Workspace.isProfile(sc.profile)) return { params: { mode: Workspace.hasTab(sc.profile) ? 'szene' : 'prinzip', sub: 'workspace', profile: sc.profile, tab: sc.tab, key: p.meta.id + '-' + sl.id }, kind: 'workspace', meta: null };
+    if (sc.profile === 'planner-placement') return {params:{},kind:'planner-placement',meta:null};
     if (sc.profile === 'prinzip-tasks') {
       var t = sl.teaching || {};
       return { params: { mode: 'prinzip', sub: 'tasks', annot: false }, kind: 'prinzip', meta: { id: 'tasks', title: t.title || 'Prinzip', question: t.question || '' } };
@@ -568,6 +581,7 @@
       avoidWhen: ['Persönliche Erinnerungen: die gehören nicht in den Plan'],
       views: {
         board: { label: 'Ganzes Planner-Fenster', select: null },
+        content: { label: 'Planner-Arbeitsfläche ohne Navigation', select: null },
         bucket: { label: 'Ein Bucket mit seinen Aufgaben', select: 'bucket', required: true }
       }
     }
@@ -587,7 +601,8 @@
     if (sc.profile === 'teams-posts') return { ids: sc.posts.map(function (q) { return q.id; }), buckets: [] };
     if (sc.profile === 'teams-chat') return { ids: sc.messages.map(function (q) { return q.id; }), buckets: [] };
     if (sc.profile === 'planner') {
-      var t = planTasks(p, sc.state), b = [];
+      var t = sc.plan ? Planner.tasks(p,sc.state,sc.plan) : planTasks(p, sc.state), b = [];
+      if (sc.view) t = Planner.select(t, sc);
       t.forEach(function (x) { var n = x.bucket || 'Aufgaben'; if (b.indexOf(n) < 0) b.push(n); });
       return { ids: t.map(function (x) { return x.id; }), buckets: b };
     }
@@ -611,6 +626,7 @@
       if (!type) { err('no-component', path + '.scene', 'Szene «' + sc.id + '» (' + sc.profile + ') gibt es noch nicht als Komponente. Möglich: ' + Object.keys(COMPONENTS).join(', ') + '.'); return; }
       if (s.type != null && s.type !== type) { err('component-type', path + '.type', 'Szene «' + sc.id + '» ergibt «' + type + '», nicht «' + diagnosticText(s.type) + '».'); return; }
       var C = COMPONENTS[type], view = s.view == null ? Object.keys(C.views)[0] : s.view, V = C.views[view];
+      if (sc.profile === 'planner' && view === 'bucket' && sc.view && (sc.view !== 'board' || (sc.groupBy && sc.groupBy !== 'bucket'))) err('component-view', path + '.view', 'Ein Bucket-Ausschnitt braucht eine Board-Ansicht nach Bucket. Für andere Ansichten content oder board wählen.');
       if (!V) { err('component-view', path + '.view', '«' + type + '» kennt die Ansicht «' + diagnosticText(view) + '» nicht. Möglich: ' + Object.keys(C.views).join(', ') + '.'); return; }
       if (s.width != null && (!V.reflow || typeof s.width !== 'number' || !isFinite(s.width) || s.width < REFLOW.min || s.width > REFLOW.max))
         err('component-width', path + '.width', V.reflow ? '«width» ist eine Zahl von ' + REFLOW.min + ' bis ' + REFLOW.max + ' (Pixel der App).' : 'Ansicht «' + view + '» hat keine wählbare Breite.');
@@ -688,6 +704,8 @@
     lines.push('- Aussagen zu Berechtigungen, Benachrichtigungen und Sichtbarkeit als Bedingungen dieses Beispiels formulieren («persönlich» heisst hier: nicht geteilt). Keine garantierten Teams-Benachrichtigungen behaupten.');
     lines.push('- Bei Pflege-, Schul- oder Mandatsbeispielen: organisatorische Aufgaben ohne Namen betreuter Personen und ohne Angaben zu Gesundheit oder Behandlung. Die Inhalte müssen die eigene Grenze («boundary») der Prinzip-Folie einhalten.');
     lines.push('- Annahmen über das Verhalten von Microsoft 365, die du triffst, schreibe in meta.assumptions.');
+    lines.push('- Ab capabilityVersion 8: planner unterstützt view board|grid|schedule|charts. Board groupBy bucket|progress|owner. Optional filterOwner (Personen-ID, reiner Ansichtsfilter), asOf YYYY-MM-DD, calendarMonth YYYY-MM für schedule. Aufgaben dürfen dueDate/startDate ISO, priority urgent|important|medium|low, labels (max.3) und documentIds (max.2) tragen. Kein Datum aus Wochentagen ableiten. Dieselben Aufgaben bleiben in allen Ansichten identisch. Keine Timeline/Gantt oder Premium-Zusage. Beispiele: planner-team-meeting, planner-project, planner-one-to-one, planner-year.');
+    lines.push('- Plan-Kontext ab 8: plannerPlans [{id,name,scope:group,root:Team-ID,channel:Standardkanal-ID}] oder {id,name,scope:personal,owner:Personen-ID}. Aufgaben referenzieren planId; persönliche Planaufgaben bleiben list:personal und gehören nur owner. Szenen referenzieren plan und viewer; planner surface:web|teams (Teams nur für Gruppenplan). planner-placement zeigt Haus und Teams bzw. persönlichen Bereich und Planner nebeneinander. Beispiel: planner-placement. Registerkarte, Gruppenmitgliedschaft, persönlicher Plan und Personenfilter unterscheiden.');
     lines.push('- planner-task: team, state und task (bestehende Aufgaben-ID). Die Aufgabe steht in diesem Zustand mit owner im Plan. Details stehen NUR in states[].tasks[taskId]: notes, progress (not-started/in-progress/completed), checklist [{text,done}], optional comment {by,text}. Kein zweiter Aufgabentitel in der Szene.');
     lines.push('- todo: team, state, viewer und taskIds (1–6 bestehende IDs, nur Aufgaben dieser Person). Zeigt die bewusst ausgewählten Aufgaben in Mein Tag. personalListPrivate:true und myDaySelected:true sind erforderlich. Für Planner-Aufgaben zusätzlich plannerConnected:true: gleiches Arbeitskonto und aktivierte Planner-Verbindung voraussetzen. Mein Tag ist keine automatische Kopie aller Aufgaben. Aufgaben-IDs, Titel, Termine und Status bleiben identisch mit dem Plan.');
     lines.push('- Ab capabilityVersion 6: sharedComponents [{id,kind:meeting-notes|table,title,owner,storage:onedrive}]. Vollständige Zustände in states[].components[componentId]. Für meeting-notes: agenda und decisions als Listen [{id,text,by}], taskIds als Referenzen auf Aufgaben desselben Zustands (list plan, owner und due nötig). Für table: rows [{id,text,by}], keine taskIds. Höchstens 3 Agendaeinträge, 2 Entscheide, 4 Aufgaben oder 4 Tabellenzeilen; je 100 Zeichen.');
@@ -728,11 +746,12 @@
   /* ---------- Shared editing operations (website and bridge use the same ones) ---------- */
   function replacePersonRef(p, from, to) {
     var q = copy(p);
+    (q.plannerPlans || []).forEach(function (plan) { if (plan.owner === from) plan.owner = to; });
     (q.sharedComponents || []).forEach(function (c) { if (c.owner === from) c.owner = to; });
     q.states.forEach(function (st) { Object.keys(st.components || {}).forEach(function (cid) { ['agenda', 'decisions', 'rows'].forEach(function (k) { (st.components[cid][k] || []).forEach(function (r) { if (r.by === from) r.by = to; }); }); }); });
     q.scenes.forEach(function (sc) {
       (sc.posts || []).concat(sc.messages || []).forEach(function (x) { if (x.by === from) x.by = to; });
-      ['viewer', 'partner'].forEach(function (k) { if (sc[k] === from) sc[k] = to; });
+      ['viewer', 'partner', 'filterOwner'].forEach(function (k) { if (sc[k] === from) sc[k] = to; });
       if (Array.isArray(sc.notSeenBy)) sc.notSeenBy = sc.notSeenBy.map(function (id) { return id === from ? to : id; });
     });
     if (q.workspace && Array.isArray(q.workspace.nodes)) q.workspace.nodes.forEach(function (n) {

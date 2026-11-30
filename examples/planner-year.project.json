@@ -1,0 +1,440 @@
+{
+  "format": "msteams-personas/project",
+  "projectVersion": 1,
+  "capabilityVersion": 8,
+  "meta": {
+    "id": "planner-year",
+    "title": "Jahresplanung: Vorhaben und Termine 2027",
+    "organisation": "Universität Basel, fiktive Trainingsbeispiele",
+    "audience": "Mitarbeitende",
+    "goal": "Die Ansicht passend zur Arbeitsfrage wählen.",
+    "locale": "de-CH",
+    "fictional": true,
+    "source": {
+      "kind": "fictional",
+      "note": "Recherche und Quellen: docs/PLANNER-USE-CASES-2026-11-30.md"
+    },
+    "assumptions": [
+      "Fiktive Aufgaben und Termine; keine echten Personendaten.",
+      "Ansichten sind nachgebildet. Verfügbarkeit im eigenen Tenant prüfen."
+    ]
+  },
+  "people": [
+    {
+      "id": "mara",
+      "name": "Mara Conti",
+      "role": "Projektarbeit"
+    },
+    {
+      "id": "sophie",
+      "name": "Sophie Frei",
+      "role": "Teamleitung"
+    },
+    {
+      "id": "lea",
+      "name": "Lea Baumann",
+      "role": "Programmkoordination"
+    },
+    {
+      "id": "daniel",
+      "name": "Daniel Wyss",
+      "role": "Kommunikation"
+    },
+    {
+      "id": "regula",
+      "name": "Regula Aebi",
+      "role": "Lernangebote"
+    }
+  ],
+  "documents": [
+    {
+      "id": "d-arbeitsstand",
+      "name": "Arbeitsstand.docx"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t-angebot",
+      "title": "Weiterbildungsangebot abstimmen"
+    },
+    {
+      "id": "t-pilot",
+      "title": "Onboarding-Pilot vorbereiten"
+    },
+    {
+      "id": "t-forum",
+      "title": "Leadership Forum durchführen"
+    },
+    {
+      "id": "t-review",
+      "title": "Halbjahresreview vorbereiten"
+    },
+    {
+      "id": "t-herbst",
+      "title": "Herbstprogramm veröffentlichen"
+    },
+    {
+      "id": "t-erfahrung",
+      "title": "Erfahrungen aus Pilot auswerten"
+    },
+    {
+      "id": "t-budget",
+      "title": "Budget für Folgejahr abstimmen"
+    },
+    {
+      "id": "t-rueckblick",
+      "title": "Jahresrückblick dokumentieren"
+    }
+  ],
+  "states": [
+    {
+      "id": "before",
+      "label": "Aktueller Stand",
+      "tasks": {
+        "t-angebot": {
+          "owner": "regula",
+          "list": "plan",
+          "bucket": "Q1",
+          "dueDate": "2027-02-04",
+          "due": "04.02.",
+          "progress": "in-progress",
+          "priority": "important",
+          "notes": "Ergebnis vor der nächsten Besprechung im gemeinsamen Dokument nachführen.",
+          "checklist": [
+            {
+              "text": "Inhalt prüfen und ergänzen",
+              "done": false
+            },
+            {
+              "text": "Rückmeldung im Team einholen",
+              "done": false
+            }
+          ],
+          "comment": {
+            "by": "sophie",
+            "text": "Bitte den nächsten Klärungsschritt direkt bei der Aufgabe festhalten."
+          },
+          "documentIds": [
+            "d-arbeitsstand"
+          ],
+          "planId": "year-plan"
+        },
+        "t-pilot": {
+          "owner": "mara",
+          "list": "plan",
+          "bucket": "Q1",
+          "dueDate": "2027-03-02",
+          "due": "02.03.",
+          "progress": "not-started",
+          "priority": "medium",
+          "planId": "year-plan"
+        },
+        "t-forum": {
+          "owner": "lea",
+          "list": "plan",
+          "bucket": "Q2",
+          "dueDate": "2027-06-08",
+          "due": "08.06.",
+          "progress": "not-started",
+          "priority": "medium",
+          "planId": "year-plan"
+        },
+        "t-review": {
+          "owner": "sophie",
+          "list": "plan",
+          "bucket": "Q2",
+          "dueDate": "2027-06-24",
+          "due": "24.06.",
+          "progress": "not-started",
+          "priority": "medium",
+          "planId": "year-plan"
+        },
+        "t-herbst": {
+          "owner": "daniel",
+          "list": "plan",
+          "bucket": "Q3",
+          "dueDate": "2027-08-19",
+          "due": "19.08.",
+          "progress": "not-started",
+          "priority": "medium",
+          "planId": "year-plan"
+        },
+        "t-erfahrung": {
+          "owner": "mara",
+          "list": "plan",
+          "bucket": "Q3",
+          "dueDate": "2027-09-16",
+          "due": "16.09.",
+          "progress": "not-started",
+          "priority": "medium",
+          "planId": "year-plan"
+        },
+        "t-budget": {
+          "owner": "sophie",
+          "list": "plan",
+          "bucket": "Q4",
+          "dueDate": "2027-10-21",
+          "due": "21.10.",
+          "progress": "not-started",
+          "priority": "medium",
+          "planId": "year-plan"
+        },
+        "t-rueckblick": {
+          "owner": "regula",
+          "list": "plan",
+          "bucket": "Q4",
+          "dueDate": "2027-12-09",
+          "due": "09.12.",
+          "progress": "not-started",
+          "priority": "medium",
+          "planId": "year-plan"
+        }
+      }
+    },
+    {
+      "id": "after",
+      "label": "Nach der Bearbeitung",
+      "tasks": {
+        "t-angebot": {
+          "owner": "regula",
+          "list": "plan",
+          "bucket": "Q1",
+          "dueDate": "2027-02-04",
+          "due": "04.02.",
+          "progress": "completed",
+          "priority": "important",
+          "notes": "Ergebnis vor der nächsten Besprechung im gemeinsamen Dokument nachführen.",
+          "checklist": [
+            {
+              "text": "Inhalt prüfen und ergänzen",
+              "done": false
+            },
+            {
+              "text": "Rückmeldung im Team einholen",
+              "done": false
+            }
+          ],
+          "comment": {
+            "by": "sophie",
+            "text": "Bitte den nächsten Klärungsschritt direkt bei der Aufgabe festhalten."
+          },
+          "documentIds": [
+            "d-arbeitsstand"
+          ],
+          "planId": "year-plan"
+        },
+        "t-pilot": {
+          "owner": "mara",
+          "list": "plan",
+          "bucket": "Q1",
+          "dueDate": "2027-03-02",
+          "due": "02.03.",
+          "progress": "not-started",
+          "priority": "medium",
+          "planId": "year-plan"
+        },
+        "t-forum": {
+          "owner": "lea",
+          "list": "plan",
+          "bucket": "Q2",
+          "dueDate": "2027-06-08",
+          "due": "08.06.",
+          "progress": "not-started",
+          "priority": "medium",
+          "planId": "year-plan"
+        },
+        "t-review": {
+          "owner": "sophie",
+          "list": "plan",
+          "bucket": "Q2",
+          "dueDate": "2027-06-24",
+          "due": "24.06.",
+          "progress": "not-started",
+          "priority": "medium",
+          "planId": "year-plan"
+        },
+        "t-herbst": {
+          "owner": "daniel",
+          "list": "plan",
+          "bucket": "Q3",
+          "dueDate": "2027-08-19",
+          "due": "19.08.",
+          "progress": "not-started",
+          "priority": "medium",
+          "planId": "year-plan"
+        },
+        "t-erfahrung": {
+          "owner": "mara",
+          "list": "plan",
+          "bucket": "Q3",
+          "dueDate": "2027-09-16",
+          "due": "16.09.",
+          "progress": "not-started",
+          "priority": "medium",
+          "planId": "year-plan"
+        },
+        "t-budget": {
+          "owner": "sophie",
+          "list": "plan",
+          "bucket": "Q4",
+          "dueDate": "2027-10-21",
+          "due": "21.10.",
+          "progress": "not-started",
+          "priority": "medium",
+          "planId": "year-plan"
+        },
+        "t-rueckblick": {
+          "owner": "regula",
+          "list": "plan",
+          "bucket": "Q4",
+          "dueDate": "2027-12-09",
+          "due": "09.12.",
+          "progress": "not-started",
+          "priority": "medium",
+          "planId": "year-plan"
+        }
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "sc-main",
+      "profile": "planner",
+      "team": "Campus: Jahresplanung 2027",
+      "state": "before",
+      "view": "board",
+      "groupBy": "bucket",
+      "asOf": "2027-01-04",
+      "plan": "year-plan",
+      "viewer": "mara"
+    },
+    {
+      "id": "sc-grid",
+      "profile": "planner",
+      "team": "Campus: Jahresplanung 2027",
+      "state": "before",
+      "view": "grid",
+      "asOf": "2027-01-04",
+      "plan": "year-plan",
+      "viewer": "mara"
+    },
+    {
+      "id": "sc-schedule",
+      "profile": "planner",
+      "team": "Campus: Jahresplanung 2027",
+      "state": "before",
+      "view": "schedule",
+      "calendarMonth": "2027-06",
+      "asOf": "2027-01-04",
+      "plan": "year-plan",
+      "viewer": "mara"
+    },
+    {
+      "id": "sc-charts",
+      "profile": "planner",
+      "team": "Campus: Jahresplanung 2027",
+      "state": "before",
+      "view": "charts",
+      "asOf": "2027-01-04",
+      "plan": "year-plan",
+      "viewer": "mara"
+    },
+    {
+      "id": "sc-detail",
+      "profile": "planner-task",
+      "team": "Campus: Jahresplanung 2027",
+      "state": "before",
+      "task": "t-angebot",
+      "plan": "year-plan",
+      "viewer": "mara"
+    },
+    {
+      "id": "sc-progress",
+      "profile": "planner",
+      "team": "Campus: Jahresplanung 2027",
+      "state": "before",
+      "view": "board",
+      "groupBy": "progress",
+      "asOf": "2027-01-04",
+      "filterOwner": "mara",
+      "plan": "year-plan",
+      "viewer": "mara"
+    }
+  ],
+  "slides": [
+    {
+      "id": "s-1",
+      "scene": "sc-main",
+      "title": "Jahresplanung: Vorhaben und Termine 2027",
+      "presenterNotes": "Dieselben Aufgaben-IDs bleiben in allen Ansichten erhalten. Ein Wechsel der Ansicht erzeugt keine neuen Aufgaben. Termine sind ausdrücklich erfunden."
+    },
+    {
+      "id": "s-2",
+      "scene": "sc-grid",
+      "title": "Raster: Verantwortung und Termine",
+      "presenterNotes": "Dieselben Aufgaben-IDs bleiben in allen Ansichten erhalten. Ein Wechsel der Ansicht erzeugt keine neuen Aufgaben. Termine sind ausdrücklich erfunden."
+    },
+    {
+      "id": "s-3",
+      "scene": "sc-schedule",
+      "title": "Zeitplan: Fälligkeiten im Kalender",
+      "presenterNotes": "Dieselben Aufgaben-IDs bleiben in allen Ansichten erhalten. Ein Wechsel der Ansicht erzeugt keine neuen Aufgaben. Termine sind ausdrücklich erfunden."
+    },
+    {
+      "id": "s-4",
+      "scene": "sc-charts",
+      "title": "Diagramme: Stand gemeinsam prüfen",
+      "presenterNotes": "Dieselben Aufgaben-IDs bleiben in allen Ansichten erhalten. Ein Wechsel der Ansicht erzeugt keine neuen Aufgaben. Termine sind ausdrücklich erfunden."
+    },
+    {
+      "id": "s-5",
+      "scene": "sc-detail",
+      "title": "Aufgabe: Kontext und nächste Schritte",
+      "presenterNotes": "Dieselben Aufgaben-IDs bleiben in allen Ansichten erhalten. Ein Wechsel der Ansicht erzeugt keine neuen Aufgaben. Termine sind ausdrücklich erfunden."
+    },
+    {
+      "id": "s-6",
+      "scene": "sc-progress",
+      "title": "Board: Nach Fortschritt gruppiert",
+      "presenterNotes": "Dieselben Aufgaben-IDs bleiben in allen Ansichten erhalten. Ein Wechsel der Ansicht erzeugt keine neuen Aufgaben. Termine sind ausdrücklich erfunden."
+    }
+  ],
+  "workspace": {
+    "nodes": [
+      {
+        "id": "campus",
+        "kind": "team",
+        "name": "Campus & People Development",
+        "teamType": "ORG",
+        "members": [
+          "mara",
+          "sophie",
+          "lea",
+          "daniel",
+          "regula"
+        ]
+      },
+      {
+        "id": "organisation",
+        "kind": "channel",
+        "parent": "campus",
+        "name": "Interne Organisation"
+      },
+      {
+        "id": "organisation-files",
+        "kind": "storage",
+        "parent": "organisation",
+        "name": "Dateiablage"
+      }
+    ]
+  },
+  "plannerPlans": [
+    {
+      "id": "year-plan",
+      "name": "Jahresplanung 2027",
+      "scope": "group",
+      "root": "campus",
+      "channel": "organisation"
+    }
+  ]
+}

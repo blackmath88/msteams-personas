@@ -232,7 +232,7 @@
               return '<p><label><input type="checkbox" data-not-seen="' + si + '" value="' + esc(x.id) + '"' + ((sc.notSeenBy || []).indexOf(x.id) >= 0 ? ' checked' : '') + '> ' + esc(x.name) + '</label></p>';
             }).join('');
         } else if (sc && sc.profile === 'planner') {
-          body = field('Plan / Team', 'scenes.' + si + '.team', sc.team) + '<p class="pj-small">Zeigt alle Aufgaben, die «' + esc((sc.state === 'before' ? before : after).label) + '» im gemeinsamen Plan stehen.</p>';
+          body = field('Plan / Team', 'scenes.' + si + '.team', sc.team) + '<p class="pj-small">Zeigt alle Aufgaben, die «' + esc((sc.state === 'before' ? before : after).label) + '» im gemeinsamen Plan stehen.</p>' + (sc.view ? '<p class="pj-small">Planner-Ansicht: ' + esc(sc.view) + (sc.filterOwner ? ' · Personenfilter: ' + esc(sc.filterOwner) : '') + '. Diese Ansichtsoptionen bleiben erhalten und sind im JSON anpassbar. Ein Filter begrenzt keine Zugriffsrechte.</p>' : '');
         } else if (sc && (sc.profile === 'planner-task' || sc.profile === 'todo')) {
           var b = 'scenes.' + si + '.', state = p.states.filter(function (s) { return s.id === sc.state; })[0];
           body = field('Plan / Team', b + 'team', sc.team) +

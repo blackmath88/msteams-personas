@@ -127,7 +127,7 @@
     o = o || {};
     var sc = vm.scene;
     var tab = o.tab || 'posts';
-    var tabs = [['posts', 'Beiträge', sc.workspace || sc.posts.length], ['files', 'Dateien', sc.workspace || sc.files.length], ['tasks', 'Aufgaben', sc.tasks.length]].filter(function (t) { return t[2] > 0; });
+    var tabs = [['posts', 'Beiträge', sc.workspace || sc.posts.length], ['files', 'Dateien', sc.workspace || sc.files.length], ['tasks', vm.plannerContext ? vm.plannerContext.plan.name : 'Aufgaben', sc.tasks.length]].filter(function (t) { return t[2] > 0; });
     if (!tabs.some(function (t) { return t[0] === tab; })) tab = tabs[0][0];
     var me = vm.person(vm.story ? vm.story.viewer : sc.viewer || sc.members[0]);
     var members = sc.members.map(vm.person);
@@ -224,6 +224,7 @@
       }).join('') + '</tbody></table>';
   }
   function teamsTasks(vm, o) {
+    if (vm.plannerContext && root.PlannerViews) return '<div class="t-tasks t-plan pv-teams-embed">' + root.PlannerViews.embedded(vm) + '</div>';
     /* Teams «Aufgaben» tab hosts the team's Planner board (same tasks as the Planner screen). */
     if (root.M365.plannerBoard) return '<div class="t-tasks t-plan">' + root.M365.plannerBoard(vm, o, true) + '</div>';
     return '<div class="t-tasks">' + cmdbar([['plus', 'Aufgabe hinzufügen', 'm-pri'], ['filter', 'Filter'], ['view', 'Raster']]) +

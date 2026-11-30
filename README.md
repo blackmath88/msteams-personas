@@ -4,6 +4,8 @@ A configurable library of fictional M365 application scenes and conceptual expla
 
 ## Web app
 
+Planner extension for review: [four work patterns and rendered gallery](docs/planner-review/index.html), [Module 3 slide proposal](docs/PLANNER-USE-CASES-2026-11-30.md) and [implementation status](docs/PLANNER-VIEWS-HANDOFF.md). Capability 8 adds canonical plan/team/channel context, shared and personal plans, house/Teams compositions, board grouping, grid, due-date calendar and teaching charts; the connected MCP is not updated until this branch is integrated and deployed.
+
 Open [msteams-personas](https://blackmath88.github.io/msteams-personas/) in your browser, or go directly to [Eigene Abfolge](https://blackmath88.github.io/msteams-personas/#/projekt). GitHub Pages publishes `main` from the repository root; changes on main redeploy automatically. No build step, backend or Microsoft login is required. Drafts remain in the current browser; download project JSON to move work between devices. CLI and MCP remain local tools.
 
 ## Available now

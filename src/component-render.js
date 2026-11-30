@@ -18,7 +18,7 @@
   var DOM = {
     'teams.channel': { item: '.t-post', list: '.t-posts', text: '.t-tx', kind: 'post' },
     'teams.chat': { item: '.c-msg', list: '.c-msgs', text: '.c-bub > p:last-child', kind: 'message' },
-    'planner.board': { item: '.p-card', list: '.p-board', text: '.p-ct', kind: 'task' }
+    'planner.board': { item: '[data-task-id]', list: '.p-board, .pv-content', text: '.p-ct, .pv-title', kind: 'task' }
   };
   var PAD = 16;
 
@@ -39,7 +39,8 @@
     var R = app.getBoundingClientRect(), rel = function (r) { return { l: r.left - R.left, t: r.top - R.top, r: r.right - R.left, b: r.bottom - R.top }; };
     if (c.view === 'window' || c.view === 'board') return { x: 0, y: 0, w: A.W, h: A.H };
     var parts, pad = PAD;
-    if (c.view === 'bucket') { parts = [app.querySelector('.p-bucket[data-bucket="' + CSS.escape(c.select) + '"]')]; pad = 8; /* buckets sit 16 px apart */ }
+    if (c.view === 'content') { parts = [app.querySelector('.pv-content') || app.querySelector('.p-board')]; }
+    else if (c.view === 'bucket') { parts = [app.querySelector('.p-bucket[data-bucket="' + CSS.escape(c.select) + '"]')]; pad = 8; /* buckets sit 16 px apart */ }
     else {
       var list = app.querySelector(D.list), items = Array.prototype.filter.call(app.querySelectorAll(D.item), visible);
       if (!list || !items.length) return null;

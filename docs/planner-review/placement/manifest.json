@@ -1,0 +1,123 @@
+{
+  "format": "msteams-personas/render-manifest",
+  "manifestVersion": 1,
+  "rendererVersion": "v3",
+  "projectVersion": 1,
+  "capabilityVersion": 8,
+  "project": {
+    "id": "planner-placement",
+    "title": "Wo gehört unser Plan hin?"
+  },
+  "ok": true,
+  "stage": "done",
+  "width": 1920,
+  "height": 1080,
+  "durationMs": 1376,
+  "environment": {
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.88 Safari/537.36",
+    "fonts": [
+      "Selawik 1.01",
+      "MTP Symbols"
+    ]
+  },
+  "slides": [
+    {
+      "index": 0,
+      "id": "s-1",
+      "profile": "planner-placement",
+      "file": "01-planner-placement-planner-placement.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 483390,
+      "fit": [],
+      "layout": {
+        "textBlocks": 88,
+        "lines": 95,
+        "hash": "134a2cc6"
+      },
+      "sha256": "f175324d0c2a4183494c7dad7e73b9144b97330fd3da187bc53519022459703f"
+    },
+    {
+      "index": 1,
+      "id": "s-2",
+      "profile": "planner",
+      "file": "02-planner-placement-planner.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 244809,
+      "fit": [],
+      "layout": {
+        "textBlocks": 71,
+        "lines": 78,
+        "hash": "3fbc75dd"
+      },
+      "sha256": "146977e00bda45b27b3bda9cee8d53a58ba2b2e9c440f1be89109805f71b6154"
+    },
+    {
+      "index": 2,
+      "id": "s-3",
+      "profile": "planner",
+      "file": "03-planner-placement-planner.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 234447,
+      "fit": [],
+      "layout": {
+        "textBlocks": 61,
+        "lines": 67,
+        "hash": "6181788c"
+      },
+      "sha256": "181f5192e8aa36d5c41316215f98575aea399b6f081773a80a49971a53c80f5c"
+    },
+    {
+      "index": 3,
+      "id": "s-4",
+      "profile": "planner-placement",
+      "file": "04-planner-placement-planner-placement.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 391630,
+      "fit": [],
+      "layout": {
+        "textBlocks": 47,
+        "lines": 47,
+        "hash": "b8c3b244"
+      },
+      "sha256": "c9f62581afec46d2903b3fa4359cd51a27c8fc7becb5114b3a7c22f8e2214456"
+    },
+    {
+      "index": 4,
+      "id": "s-5",
+      "profile": "planner",
+      "file": "05-planner-placement-planner.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 205223,
+      "fit": [],
+      "layout": {
+        "textBlocks": 44,
+        "lines": 49,
+        "hash": "7df108e6"
+      },
+      "sha256": "28ca94b6a4fe562ba035482ff4ea2335fef18da8bc62859182cfaa9d212761a5"
+    },
+    {
+      "index": 5,
+      "id": "s-6",
+      "profile": "planner-placement",
+      "file": "06-planner-placement-planner-placement.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 463628,
+      "fit": [],
+      "layout": {
+        "textBlocks": 88,
+        "lines": 90,
+        "hash": "b02ad2b3"
+      },
+      "sha256": "936aa571d0a827671e58e5803f1df1758790f0477efc2b75557ab63e39126833"
+    }
+  ],
+  "diagnostics": [],
+  "renderedAt": "2026-11-30T09:05:12.513Z"
+}
