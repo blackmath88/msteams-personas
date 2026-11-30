@@ -1,0 +1,624 @@
+{
+  "format": "msteams-personas/project",
+  "projectVersion": 1,
+  "capabilityVersion": 8,
+  "meta": {
+    "id": "planner-placement",
+    "title": "Wo gehört unser Plan hin?",
+    "organisation": "Universität Basel, fiktive Trainingsbeispiele",
+    "audience": "Mitarbeitende",
+    "goal": "Die Ansicht passend zur Arbeitsfrage wählen.",
+    "locale": "de-CH",
+    "fictional": true,
+    "source": {
+      "kind": "fictional",
+      "note": "Recherche und Quellen: docs/PLANNER-USE-CASES-2026-11-30.md"
+    },
+    "assumptions": [
+      "Fiktives Beispiel mit Standardkanälen. Die Gruppenpläne nutzen die Mitgliedschaft des jeweiligen Teams.",
+      "Persönlicher Plan: nur Mara, nicht mit einem Team geteilt. Private Gruppe und privater Plan sind verschiedene Begriffe.",
+      "Die Registerkarte öffnet einen vorhandenen Plan. Sie ist weder eine Kopie noch die Zugriffsgrenze."
+    ]
+  },
+  "people": [
+    {
+      "id": "mara",
+      "name": "Mara Conti",
+      "role": "Projektarbeit"
+    },
+    {
+      "id": "sophie",
+      "name": "Sophie Frei",
+      "role": "Teamleitung"
+    },
+    {
+      "id": "lea",
+      "name": "Lea Baumann",
+      "role": "Programmkoordination"
+    },
+    {
+      "id": "daniel",
+      "name": "Daniel Wyss",
+      "role": "Kommunikation"
+    },
+    {
+      "id": "regula",
+      "name": "Regula Aebi",
+      "role": "Lernangebote"
+    }
+  ],
+  "documents": [
+    {
+      "id": "d-arbeitsstand",
+      "name": "Merkblatt_neue_Mitarbeitende.docx"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t-merkblatt",
+      "title": "Merkblatt für neue Mitarbeitende aktualisieren"
+    },
+    {
+      "id": "t-kontakte",
+      "title": "Kontakte und Links im Merkblatt prüfen"
+    },
+    {
+      "id": "t-freigabe",
+      "title": "Merkblatt freigeben"
+    },
+    {
+      "id": "t-protokoll",
+      "title": "Beschlüsse der Teamsitzung verlinken"
+    },
+    {
+      "id": "t-pilotgruppe",
+      "title": "Pilotgruppe bestätigen"
+    },
+    {
+      "id": "t-checkliste",
+      "title": "Checkliste für den Pilot überarbeiten"
+    },
+    {
+      "id": "t-testlauf",
+      "title": "Testlauf mit Pilotgruppe durchführen"
+    },
+    {
+      "id": "t-feedback",
+      "title": "Feedback der Pilotgruppe auswerten"
+    },
+    {
+      "id": "t-empfehlung",
+      "title": "Empfehlung für den Regelbetrieb abstimmen"
+    },
+    {
+      "id": "t-lesen",
+      "title": "Fachartikel für mich lesen"
+    },
+    {
+      "id": "t-ideen",
+      "title": "Ideen für nächsten Workshop sammeln"
+    }
+  ],
+  "states": [
+    {
+      "id": "before",
+      "label": "Aktueller Stand",
+      "tasks": {
+        "t-merkblatt": {
+          "owner": "mara",
+          "list": "plan",
+          "bucket": "Team-Pendenzen",
+          "dueDate": "2026-12-03",
+          "due": "03.12.",
+          "progress": "in-progress",
+          "priority": "important",
+          "notes": "Ergebnis vor der nächsten Besprechung im gemeinsamen Dokument nachführen.",
+          "checklist": [
+            {
+              "text": "Inhalt prüfen und ergänzen",
+              "done": false
+            },
+            {
+              "text": "Rückmeldung im Team einholen",
+              "done": false
+            }
+          ],
+          "comment": {
+            "by": "sophie",
+            "text": "Bitte den nächsten Klärungsschritt direkt bei der Aufgabe festhalten."
+          },
+          "documentIds": [
+            "d-arbeitsstand"
+          ],
+          "planId": "team-pendenzen"
+        },
+        "t-kontakte": {
+          "owner": "lea",
+          "list": "plan",
+          "bucket": "Team-Pendenzen",
+          "dueDate": "2026-12-01",
+          "due": "01.12.",
+          "progress": "completed",
+          "priority": "medium",
+          "planId": "team-pendenzen"
+        },
+        "t-freigabe": {
+          "owner": "sophie",
+          "list": "plan",
+          "bucket": "Team-Pendenzen",
+          "dueDate": "2026-12-04",
+          "due": "04.12.",
+          "progress": "not-started",
+          "priority": "medium",
+          "labels": [
+            "Freigabe nötig"
+          ],
+          "planId": "team-pendenzen"
+        },
+        "t-protokoll": {
+          "owner": "regula",
+          "list": "plan",
+          "bucket": "Team-Pendenzen",
+          "dueDate": "2026-11-27",
+          "due": "27.11.",
+          "progress": "completed",
+          "priority": "medium",
+          "planId": "team-pendenzen"
+        },
+        "t-pilotgruppe": {
+          "owner": "mara",
+          "list": "plan",
+          "bucket": "Vorbereitung",
+          "dueDate": "2027-02-05",
+          "due": "05.02.",
+          "progress": "completed",
+          "priority": "important",
+          "notes": "Ergebnis vor der nächsten Besprechung im gemeinsamen Dokument nachführen.",
+          "checklist": [
+            {
+              "text": "Inhalt prüfen und ergänzen",
+              "done": false
+            },
+            {
+              "text": "Rückmeldung im Team einholen",
+              "done": false
+            }
+          ],
+          "comment": {
+            "by": "sophie",
+            "text": "Bitte den nächsten Klärungsschritt direkt bei der Aufgabe festhalten."
+          },
+          "documentIds": [
+            "d-arbeitsstand"
+          ],
+          "planId": "project-plan"
+        },
+        "t-checkliste": {
+          "owner": "lea",
+          "list": "plan",
+          "bucket": "Vorbereitung",
+          "dueDate": "2027-02-09",
+          "due": "09.02.",
+          "progress": "in-progress",
+          "priority": "medium",
+          "planId": "project-plan"
+        },
+        "t-testlauf": {
+          "owner": "mara",
+          "list": "plan",
+          "bucket": "Pilot",
+          "dueDate": "2027-02-18",
+          "due": "18.02.",
+          "progress": "not-started",
+          "priority": "medium",
+          "planId": "project-plan"
+        },
+        "t-feedback": {
+          "owner": "regula",
+          "list": "plan",
+          "bucket": "Auswertung",
+          "dueDate": "2027-03-02",
+          "due": "02.03.",
+          "progress": "not-started",
+          "priority": "medium",
+          "planId": "project-plan"
+        },
+        "t-empfehlung": {
+          "owner": "sophie",
+          "list": "plan",
+          "bucket": "Auswertung",
+          "dueDate": "2027-03-10",
+          "due": "10.03.",
+          "progress": "not-started",
+          "priority": "medium",
+          "planId": "project-plan"
+        },
+        "t-lesen": {
+          "planId": "mara-private",
+          "owner": "mara",
+          "list": "personal",
+          "bucket": "Diese Woche",
+          "dueDate": "2026-12-02",
+          "progress": "in-progress"
+        },
+        "t-ideen": {
+          "planId": "mara-private",
+          "owner": "mara",
+          "list": "personal",
+          "bucket": "Später",
+          "dueDate": "2026-12-08",
+          "progress": "not-started"
+        }
+      }
+    },
+    {
+      "id": "after",
+      "label": "Nach der Bearbeitung",
+      "tasks": {
+        "t-merkblatt": {
+          "owner": "mara",
+          "list": "plan",
+          "bucket": "Team-Pendenzen",
+          "dueDate": "2026-12-03",
+          "due": "03.12.",
+          "progress": "completed",
+          "priority": "important",
+          "notes": "Ergebnis vor der nächsten Besprechung im gemeinsamen Dokument nachführen.",
+          "checklist": [
+            {
+              "text": "Inhalt prüfen und ergänzen",
+              "done": false
+            },
+            {
+              "text": "Rückmeldung im Team einholen",
+              "done": false
+            }
+          ],
+          "comment": {
+            "by": "sophie",
+            "text": "Bitte den nächsten Klärungsschritt direkt bei der Aufgabe festhalten."
+          },
+          "documentIds": [
+            "d-arbeitsstand"
+          ],
+          "planId": "team-pendenzen"
+        },
+        "t-kontakte": {
+          "owner": "lea",
+          "list": "plan",
+          "bucket": "Team-Pendenzen",
+          "dueDate": "2026-12-01",
+          "due": "01.12.",
+          "progress": "completed",
+          "priority": "medium",
+          "planId": "team-pendenzen"
+        },
+        "t-freigabe": {
+          "owner": "sophie",
+          "list": "plan",
+          "bucket": "Team-Pendenzen",
+          "dueDate": "2026-12-04",
+          "due": "04.12.",
+          "progress": "not-started",
+          "priority": "medium",
+          "labels": [
+            "Freigabe nötig"
+          ],
+          "planId": "team-pendenzen"
+        },
+        "t-protokoll": {
+          "owner": "regula",
+          "list": "plan",
+          "bucket": "Team-Pendenzen",
+          "dueDate": "2026-11-27",
+          "due": "27.11.",
+          "progress": "completed",
+          "priority": "medium",
+          "planId": "team-pendenzen"
+        },
+        "t-pilotgruppe": {
+          "owner": "mara",
+          "list": "plan",
+          "bucket": "Vorbereitung",
+          "dueDate": "2027-02-05",
+          "due": "05.02.",
+          "progress": "completed",
+          "priority": "important",
+          "notes": "Ergebnis vor der nächsten Besprechung im gemeinsamen Dokument nachführen.",
+          "checklist": [
+            {
+              "text": "Inhalt prüfen und ergänzen",
+              "done": false
+            },
+            {
+              "text": "Rückmeldung im Team einholen",
+              "done": false
+            }
+          ],
+          "comment": {
+            "by": "sophie",
+            "text": "Bitte den nächsten Klärungsschritt direkt bei der Aufgabe festhalten."
+          },
+          "documentIds": [
+            "d-arbeitsstand"
+          ],
+          "planId": "project-plan"
+        },
+        "t-checkliste": {
+          "owner": "lea",
+          "list": "plan",
+          "bucket": "Vorbereitung",
+          "dueDate": "2027-02-09",
+          "due": "09.02.",
+          "progress": "in-progress",
+          "priority": "medium",
+          "planId": "project-plan"
+        },
+        "t-testlauf": {
+          "owner": "mara",
+          "list": "plan",
+          "bucket": "Pilot",
+          "dueDate": "2027-02-18",
+          "due": "18.02.",
+          "progress": "not-started",
+          "priority": "medium",
+          "planId": "project-plan"
+        },
+        "t-feedback": {
+          "owner": "regula",
+          "list": "plan",
+          "bucket": "Auswertung",
+          "dueDate": "2027-03-02",
+          "due": "02.03.",
+          "progress": "not-started",
+          "priority": "medium",
+          "planId": "project-plan"
+        },
+        "t-empfehlung": {
+          "owner": "sophie",
+          "list": "plan",
+          "bucket": "Auswertung",
+          "dueDate": "2027-03-10",
+          "due": "10.03.",
+          "progress": "not-started",
+          "priority": "medium",
+          "planId": "project-plan"
+        },
+        "t-lesen": {
+          "planId": "mara-private",
+          "owner": "mara",
+          "list": "personal",
+          "bucket": "Diese Woche",
+          "dueDate": "2026-12-02",
+          "progress": "in-progress"
+        },
+        "t-ideen": {
+          "planId": "mara-private",
+          "owner": "mara",
+          "list": "personal",
+          "bucket": "Später",
+          "dueDate": "2026-12-08",
+          "progress": "not-started"
+        }
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "sc-house",
+      "profile": "planner-placement",
+      "plan": "team-pendenzen",
+      "state": "before",
+      "viewer": "mara",
+      "view": "board",
+      "groupBy": "progress",
+      "asOf": "2026-11-30"
+    },
+    {
+      "id": "sc-teams",
+      "profile": "planner",
+      "team": "Team-Pendenzen",
+      "plan": "team-pendenzen",
+      "state": "before",
+      "viewer": "mara",
+      "view": "board",
+      "groupBy": "progress",
+      "surface": "teams",
+      "asOf": "2026-11-30"
+    },
+    {
+      "id": "sc-web",
+      "profile": "planner",
+      "team": "Team-Pendenzen",
+      "plan": "team-pendenzen",
+      "state": "before",
+      "viewer": "mara",
+      "view": "board",
+      "groupBy": "progress",
+      "asOf": "2026-11-30"
+    },
+    {
+      "id": "sc-private-house",
+      "profile": "planner-placement",
+      "plan": "mara-private",
+      "state": "before",
+      "viewer": "mara",
+      "view": "board",
+      "groupBy": "bucket"
+    },
+    {
+      "id": "sc-private",
+      "profile": "planner",
+      "team": "Meine Vorbereitung",
+      "plan": "mara-private",
+      "state": "before",
+      "viewer": "mara",
+      "view": "board",
+      "groupBy": "bucket",
+      "asOf": "2026-11-30"
+    },
+    {
+      "id": "sc-project-house",
+      "profile": "planner-placement",
+      "plan": "project-plan",
+      "state": "before",
+      "viewer": "mara",
+      "view": "board",
+      "groupBy": "bucket"
+    }
+  ],
+  "slides": [
+    {
+      "id": "s-1",
+      "scene": "sc-house",
+      "title": "Ein gemeinsamer Plan gehört zu unserem Team",
+      "presenterNotes": "Ein Plan ist ein eigener Arbeitsbereich für Aufgaben. Der gezeigte Teamplan ist mit einer M365-Gruppe verbunden; die Registerkarte ist sein Zugang im Standardkanal. Persönliche Pläne, private Gruppen und Personenfilter nicht gleichsetzen. Tenantabhängige Varianten separat prüfen."
+    },
+    {
+      "id": "s-2",
+      "scene": "sc-teams",
+      "title": "Im Kanal öffnen wir denselben Plan",
+      "presenterNotes": "Ein Plan ist ein eigener Arbeitsbereich für Aufgaben. Der gezeigte Teamplan ist mit einer M365-Gruppe verbunden; die Registerkarte ist sein Zugang im Standardkanal. Persönliche Pläne, private Gruppen und Personenfilter nicht gleichsetzen. Tenantabhängige Varianten separat prüfen."
+    },
+    {
+      "id": "s-3",
+      "scene": "sc-web",
+      "title": "Auch die Planner-App öffnet denselben Plan",
+      "presenterNotes": "Ein Plan ist ein eigener Arbeitsbereich für Aufgaben. Der gezeigte Teamplan ist mit einer M365-Gruppe verbunden; die Registerkarte ist sein Zugang im Standardkanal. Persönliche Pläne, private Gruppen und Personenfilter nicht gleichsetzen. Tenantabhängige Varianten separat prüfen."
+    },
+    {
+      "id": "s-4",
+      "scene": "sc-private-house",
+      "title": "Ein privater Plan gehört nur mir",
+      "presenterNotes": "Ein Plan ist ein eigener Arbeitsbereich für Aufgaben. Der gezeigte Teamplan ist mit einer M365-Gruppe verbunden; die Registerkarte ist sein Zugang im Standardkanal. Persönliche Pläne, private Gruppen und Personenfilter nicht gleichsetzen. Tenantabhängige Varianten separat prüfen."
+    },
+    {
+      "id": "s-5",
+      "scene": "sc-private",
+      "title": "Meine Vorbereitung bleibt persönlich",
+      "presenterNotes": "Ein Plan ist ein eigener Arbeitsbereich für Aufgaben. Der gezeigte Teamplan ist mit einer M365-Gruppe verbunden; die Registerkarte ist sein Zugang im Standardkanal. Persönliche Pläne, private Gruppen und Personenfilter nicht gleichsetzen. Tenantabhängige Varianten separat prüfen."
+    },
+    {
+      "id": "s-6",
+      "scene": "sc-project-house",
+      "title": "Ein Projektplan im passenden Projekthaus",
+      "presenterNotes": "Ein Plan ist ein eigener Arbeitsbereich für Aufgaben. Der gezeigte Teamplan ist mit einer M365-Gruppe verbunden; die Registerkarte ist sein Zugang im Standardkanal. Persönliche Pläne, private Gruppen und Personenfilter nicht gleichsetzen. Tenantabhängige Varianten separat prüfen."
+    }
+  ],
+  "workspace": {
+    "nodes": [
+      {
+        "id": "campus",
+        "kind": "team",
+        "name": "Campus & People Development",
+        "teamType": "ORG",
+        "members": [
+          "mara",
+          "sophie",
+          "lea",
+          "daniel",
+          "regula"
+        ]
+      },
+      {
+        "id": "onboarding",
+        "kind": "team",
+        "name": "Onboarding 2027",
+        "teamType": "PRJ",
+        "members": [
+          "mara",
+          "lea",
+          "sophie",
+          "regula"
+        ]
+      },
+      {
+        "id": "general",
+        "kind": "channel",
+        "parent": "campus",
+        "name": "Allgemein",
+        "purpose": "Mitteilungen im Team"
+      },
+      {
+        "id": "general-files",
+        "kind": "storage",
+        "parent": "general",
+        "name": "Dateiablage"
+      },
+      {
+        "id": "organisation",
+        "kind": "channel",
+        "parent": "campus",
+        "name": "Interne Organisation",
+        "purpose": "Pendenzen und Jahresplanung"
+      },
+      {
+        "id": "organisation-files",
+        "kind": "storage",
+        "parent": "organisation",
+        "name": "Dateiablage"
+      },
+      {
+        "id": "learning",
+        "kind": "channel",
+        "parent": "campus",
+        "name": "Learning Programme",
+        "purpose": "Weiterbildungen planen"
+      },
+      {
+        "id": "learning-files",
+        "kind": "storage",
+        "parent": "learning",
+        "name": "Dateiablage"
+      },
+      {
+        "id": "project-general",
+        "kind": "channel",
+        "parent": "onboarding",
+        "name": "Allgemein",
+        "purpose": "Projektstand und Termine"
+      },
+      {
+        "id": "project-general-files",
+        "kind": "storage",
+        "parent": "project-general",
+        "name": "Dateiablage"
+      },
+      {
+        "id": "pilot",
+        "kind": "channel",
+        "parent": "onboarding",
+        "name": "Pilotphase",
+        "purpose": "Pilot vorbereiten und auswerten"
+      },
+      {
+        "id": "pilot-files",
+        "kind": "storage",
+        "parent": "pilot",
+        "name": "Dateiablage"
+      }
+    ]
+  },
+  "plannerPlans": [
+    {
+      "id": "team-pendenzen",
+      "name": "Team-Pendenzen",
+      "scope": "group",
+      "root": "campus",
+      "channel": "organisation"
+    },
+    {
+      "id": "project-plan",
+      "name": "Onboarding-Pilot",
+      "scope": "group",
+      "root": "onboarding",
+      "channel": "pilot"
+    },
+    {
+      "id": "mara-private",
+      "name": "Meine Vorbereitung",
+      "scope": "personal",
+      "owner": "mara"
+    }
+  ]
+}

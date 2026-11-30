@@ -1,6 +1,6 @@
 {
   "note": "Line-wrap fingerprint per slide. Regenerate with: node tests/render-fixture.mjs --update",
-  "recordedWith": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.0.0 Safari/537.36",
+  "recordedWith": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.88 Safari/537.36",
   "examples": {
     "bibliothek-tannwil.project.json": [
       {
@@ -218,6 +218,196 @@
         "textBlocks": 39,
         "lines": 46,
         "hash": "02325855"
+      }
+    ],
+    "planner-one-to-one.project.json": [
+      {
+        "id": "s-1",
+        "textBlocks": 51,
+        "lines": 55,
+        "hash": "b5bfebba"
+      },
+      {
+        "id": "s-2",
+        "textBlocks": 60,
+        "lines": 67,
+        "hash": "bd8556b0"
+      },
+      {
+        "id": "s-3",
+        "textBlocks": 80,
+        "lines": 89,
+        "hash": "b6dc89a0"
+      },
+      {
+        "id": "s-4",
+        "textBlocks": 50,
+        "lines": 54,
+        "hash": "173cfdd1"
+      },
+      {
+        "id": "s-5",
+        "textBlocks": 79,
+        "lines": 92,
+        "hash": "e15f1185"
+      },
+      {
+        "id": "s-6",
+        "textBlocks": 60,
+        "lines": 67,
+        "hash": "f60c80c0"
+      }
+    ],
+    "planner-placement.project.json": [
+      {
+        "id": "s-1",
+        "textBlocks": 88,
+        "lines": 95,
+        "hash": "134a2cc6"
+      },
+      {
+        "id": "s-2",
+        "textBlocks": 71,
+        "lines": 78,
+        "hash": "3fbc75dd"
+      },
+      {
+        "id": "s-3",
+        "textBlocks": 61,
+        "lines": 67,
+        "hash": "6181788c"
+      },
+      {
+        "id": "s-4",
+        "textBlocks": 47,
+        "lines": 47,
+        "hash": "b8c3b244"
+      },
+      {
+        "id": "s-5",
+        "textBlocks": 44,
+        "lines": 49,
+        "hash": "7df108e6"
+      },
+      {
+        "id": "s-6",
+        "textBlocks": 88,
+        "lines": 90,
+        "hash": "b02ad2b3"
+      }
+    ],
+    "planner-project.project.json": [
+      {
+        "id": "s-1",
+        "textBlocks": 64,
+        "lines": 69,
+        "hash": "acd66730"
+      },
+      {
+        "id": "s-2",
+        "textBlocks": 73,
+        "lines": 78,
+        "hash": "ea7d9a67"
+      },
+      {
+        "id": "s-3",
+        "textBlocks": 81,
+        "lines": 88,
+        "hash": "4933445f"
+      },
+      {
+        "id": "s-4",
+        "textBlocks": 51,
+        "lines": 55,
+        "hash": "b5bfebba"
+      },
+      {
+        "id": "s-5",
+        "textBlocks": 82,
+        "lines": 95,
+        "hash": "c93ef616"
+      },
+      {
+        "id": "s-6",
+        "textBlocks": 64,
+        "lines": 69,
+        "hash": "a2c59b40"
+      }
+    ],
+    "planner-team-meeting.project.json": [
+      {
+        "id": "s-1",
+        "textBlocks": 61,
+        "lines": 66,
+        "hash": "62817a1f"
+      },
+      {
+        "id": "s-2",
+        "textBlocks": 66,
+        "lines": 71,
+        "hash": "e1c62cb8"
+      },
+      {
+        "id": "s-3",
+        "textBlocks": 80,
+        "lines": 87,
+        "hash": "200f20ee"
+      },
+      {
+        "id": "s-4",
+        "textBlocks": 47,
+        "lines": 51,
+        "hash": "9e9565ca"
+      },
+      {
+        "id": "s-5",
+        "textBlocks": 71,
+        "lines": 81,
+        "hash": "05721abc"
+      },
+      {
+        "id": "s-6",
+        "textBlocks": 61,
+        "lines": 66,
+        "hash": "62817a1f"
+      }
+    ],
+    "planner-year.project.json": [
+      {
+        "id": "s-1",
+        "textBlocks": 79,
+        "lines": 91,
+        "hash": "939f85d2"
+      },
+      {
+        "id": "s-2",
+        "textBlocks": 94,
+        "lines": 98,
+        "hash": "0af18901"
+      },
+      {
+        "id": "s-3",
+        "textBlocks": 79,
+        "lines": 85,
+        "hash": "478a129a"
+      },
+      {
+        "id": "s-4",
+        "textBlocks": 53,
+        "lines": 57,
+        "hash": "9476bff2"
+      },
+      {
+        "id": "s-5",
+        "textBlocks": 99,
+        "lines": 115,
+        "hash": "4f4b0e54"
+      },
+      {
+        "id": "s-6",
+        "textBlocks": 52,
+        "lines": 56,
+        "hash": "8915a4d9"
       }
     ],
     "service-appointment-change.project.json": [

@@ -1,0 +1,62 @@
+/* Planner web/light, fixed 1440×810 export viewport. No external assets. */
+.pv-app .p-main{grid-template-rows:auto auto minmax(0,1fr)}
+.pv-app .p-head{min-height:98px;align-items:center;padding:14px 24px 0}
+.pv-app .p-name{font-size:22px;line-height:1.25}
+.pv-app .p-views{gap:26px;margin-top:14px}
+.pv-app .p-views span{font-size:16px}
+.pv-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;padding:13px 24px;border-bottom:1px solid #e3e3e8;font-size:14px;color:#424242}
+.pv-toolbar-right,.pv-toolbar-right>span{display:flex;align-items:center;gap:9px}
+.pv-toolbar-right{gap:24px}.pv-toolbar .fi{width:16px;height:16px}
+.pv-filter-active{background:#efeffa;color:#444791;padding:5px 10px;border-radius:4px}
+.pv-content{min-height:0;overflow:hidden;padding:22px 24px;background:#f5f5f7}
+.pv-app .pv-board{padding:0;gap:18px;height:100%}
+.pv-app .pv-bucket{width:auto;min-width:0;flex:1;gap:12px}
+.pv-app .p-bh{font-size:17px;min-height:27px}.pv-app .p-bh small{font-size:14px;color:#616161;font-weight:400;margin-left:5px}
+.pv-app .p-add{font-size:15px;padding:9px 12px;border:1px solid #dddde5;box-shadow:none}
+.pv-card{padding:13px 14px;border:1px solid #dedee6;box-shadow:0 1px 2px #0000000c;border-radius:5px}
+.pv-card .p-ct{font-size:17px;line-height:1.3;font-weight:600;min-height:43px;word-break:normal;overflow-wrap:anywhere}
+.pv-progress-icon{display:inline-flex;width:17px;height:17px;border:1.5px solid #616161;border-radius:50%;flex:none;align-items:center;justify-content:center;margin-top:3px}
+.pv-progress-icon.in-progress{background:linear-gradient(90deg,#6264a7 50%,transparent 50%);border-color:#6264a7}
+.pv-progress-icon.completed{background:#107c41;border-color:#107c41;color:#fff}.pv-progress-icon .fi{width:12px;height:12px}
+.pv-card-meta{display:flex;align-items:center;justify-content:space-between;margin-top:11px;font-size:14px;color:#555}
+.pv-card-meta>span{display:flex;align-items:center;gap:5px}.pv-card-meta .fi{width:15px;height:15px}
+.pv-card-sub{font-size:13px;color:#616161;margin-top:7px;display:flex;justify-content:space-between;gap:7px}
+.pv-card-sub b{font-weight:600;color:#51427b}
+.pv-complete .pv-title{color:#616161;text-decoration:line-through}
+.pv-labels{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:9px}.pv-labels span{font-size:12px;background:#ede7f6;color:#51427b;padding:2px 7px;border-radius:3px}
+.pv-late{color:#a4262c!important;background:#fde7e9;padding:2px 5px;border-radius:3px}
+.pv-grid{width:100%;border-collapse:collapse;table-layout:fixed;background:#fff;border:1px solid #e1e1e8}
+.pv-grid th{font-size:14px;color:#4b4b55;font-weight:600;text-align:left;padding:14px 12px;background:#fafafa;border-bottom:1px solid #d8d8e1}
+.pv-grid th:nth-child(1){width:31%}.pv-grid th:nth-child(2){width:14%}.pv-grid th:nth-child(3){width:18%}.pv-grid th:nth-child(4){width:9%}.pv-grid th:nth-child(5){width:18%}.pv-grid th:nth-child(6){width:10%}
+.pv-grid td{font-size:15px;border-bottom:1px solid #ebebf0;padding:14px 12px;vertical-align:middle;height:62px;overflow-wrap:anywhere}
+.pv-grid .pv-title{font-size:17px;font-weight:600;line-height:1.3}.pv-person{display:flex;align-items:center;gap:8px}
+.pv-status{display:flex;align-items:center;gap:6px}.pv-status:before{content:'';display:inline-block;width:11px;height:11px;border:1.5px solid #777;border-radius:50%;flex:none}
+.pv-status-in-progress:before{background:linear-gradient(90deg,#6264a7 50%,transparent 50%);border-color:#6264a7}.pv-status-completed:before{background:#107c41;border-color:#107c41}
+.pv-calendar{display:grid;grid-template-rows:34px 32px minmax(0,1fr) 26px;height:100%;background:#fff;border:1px solid #dddde5}
+.pv-calendar>header{display:flex;justify-content:space-between;padding:8px 14px;align-items:center}.pv-calendar>header strong{font-size:20px}.pv-calendar>header span{font-size:14px;display:flex;gap:8px}
+.pv-weekdays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-bottom:1px solid #d8d8df;align-items:center}.pv-weekdays b{font-size:13px;font-weight:600;padding:5px 8px}
+.pv-month{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:repeat(var(--pv-weeks,6),minmax(0,1fr));min-height:0}
+.pv-day{min-width:0;border-bottom:1px solid #e8e8ee;border-right:1px solid #e8e8ee;padding:4px 5px;overflow:hidden}.pv-day time{display:block;text-align:right;font-size:13px;color:#555;margin-bottom:4px}.pv-muted{background:#fafafa}.pv-muted time{color:#999}
+.pv-calendar-task{background:#eeeeF9;border-left:3px solid #6264a7;border-radius:2px;padding:4px 5px;margin-top:3px}.pv-calendar-task .pv-title{display:block;font-size:13px;line-height:1.18;overflow-wrap:anywhere}
+.pv-calendar-note{padding:5px 12px;font-size:12px;color:#616161;border-top:1px solid #dddde5}
+.pv-charts{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}.pv-chart{background:#fff;border:1px solid #dedee6;border-radius:4px;padding:24px}
+.pv-chart h3{font-size:20px;font-weight:600;margin:0 0 24px}.pv-chart-total{font-size:44px;font-weight:600;margin-bottom:30px}.pv-chart-total span{font-size:16px;font-weight:400;color:#616161}
+.pv-chart-row{display:grid;grid-template-columns:145px minmax(0,1fr) 25px;align-items:center;gap:14px;margin:24px 0;font-size:16px}.pv-track{height:15px;background:#f0f0f4;border-radius:2px;overflow:hidden}.pv-track i{display:block;height:100%}
+.pv-chart-late,.pv-chart-caption{font-size:15px;color:#616161;margin-top:30px}
+.pt-attachments{margin:6px 0 13px}.pt-attachments p{border:1px solid #dddde5;padding:8px 10px;display:flex;gap:9px;align-items:center}
+
+/* Reference pass: Microsoft Support board/grid screenshots, observed 2026-11-30. */
+.pv-app .p-top strong{color:#5945d9;font-size:18px;width:auto}.pv-app .p-tr{margin-left:auto}
+.pv-app-logo{display:grid;place-items:center;width:25px;height:25px;background:#6653e7;color:white;border-radius:6px}.pv-app-logo .fi{width:19px;height:19px}
+.pv-create{display:flex;align-items:center;justify-content:center;gap:8px;margin:15px 2px 28px;padding:10px 6px;background:#6653e7;color:#fff;border-radius:7px;font-size:14px}
+.pv-create .fi{width:19px;height:19px}.pv-app .p-nav li{padding-block:12px}.pv-app .p-nav .on{font-weight:600;background:#eeedf3;border-left:3px solid #6954e8}.pv-app .p-nav li small{display:block;font-size:12px;font-weight:400;margin-top:3px;color:#62606a}
+.pv-app .p-head{min-height:114px;padding-top:12px;align-items:flex-start;border-bottom:0}.pv-app .p-ha{padding-top:20px}
+.pv-plan-crumb{font-size:12px;color:#666;line-height:1;margin:0 0 6px}.pv-plan-crumb span{margin:0 7px}
+.pv-app .p-name{font-size:22px;display:flex;align-items:center;gap:10px}.pv-app .p-name>.fi{width:17px;height:17px;color:#616161}
+.pv-app .p-views{gap:8px;margin:10px 0 12px}.pv-app .p-views span{padding:5px 12px;border:1px solid #e2e2e8;border-radius:24px;font-size:15px;gap:7px;line-height:1.2}.pv-app .p-views span.on{border:2px solid #6954e8;padding:4px 11px;color:#352979}.pv-app .p-views .fi{width:17px;height:17px}
+.pv-app .pv-content{background:#fff}.pv-app .p-add{border:0;padding-left:3px;background:transparent}.pv-app .pv-card{border-radius:8px;box-shadow:0 1px 3px #00000018}.pv-app .pv-toolbar{border-bottom-color:#eeedf3;padding-block:11px}
+.pv-private-badge{display:flex;align-items:center;gap:7px;font-size:14px;color:#4d4666}.pv-private-badge .fi{width:17px;height:17px}
+.pv-teams-embed{display:flex;min-height:0;padding:0!important;overflow:hidden;background:#fff}.pv-embedded{display:grid;grid-template-rows:92px auto minmax(0,1fr);height:100%;width:100%;min-height:0;min-width:0}.pv-embedded-head{padding:13px 20px 0;border-bottom:1px solid #e6e6eb;background:#fff}.pv-embedded-head>strong{font-size:18px;font-weight:600}.pv-embedded .pv-toolbar{font-size:12px;padding:10px 20px}.pv-embedded .pv-toolbar-right{gap:15px}.pv-embedded .pv-content{padding:16px 20px}.pv-embedded .pv-bucket{flex:1;width:auto;min-width:0}.pv-embedded .pv-card .p-ct{font-size:16px;min-height:40px}.pv-embedded .pv-card{padding:11px 12px}.pv-embedded .pv-board{gap:12px}
+.wp-room-plan{grid-column:1/-1;display:flex;align-items:center;gap:12px;background:#eeeffc;border-top:1px solid #d1d1e1;padding:13px 16px;color:#373780}.wp-room-plan>.fi{width:30px;height:30px;flex:none}.wp-room-plan>span:not(.wp-mark){min-width:0;flex:1}.wp-room-plan small{display:block;font-size:14px;font-weight:400}.wp-room-plan strong{display:block;font-size:21px;line-height:1.2;margin-top:3px}.wp-room-plan .wp-mark{margin:0}
+.pv-placement .wp-house-compare{top:196px;bottom:108px}.pv-placement .wp-house-app{height:775px}.pv-placement .wp-house-foot{font-size:18px;align-items:flex-start;bottom:31px;line-height:1.4}.pv-placement .wp-house-foot>span:first-child{max-width:59%;font-weight:600}.pv-placement-path b{margin:0 7px;color:#8a8ba4}.pv-placement .wp-house-foot>span:last-child{max-width:38%;text-align:right}
+.pv-personal-place{border:2px solid #d6d6eb;border-radius:18px;background:#fff;box-shadow:0 8px 28px #292e5010;padding:32px 28px;text-align:center;color:#202239}.pv-personal-place>.m-av{margin:0 auto 18px}.pv-personal-place>p{font-size:20px;line-height:1.35;margin:15px 0;color:#555971}.pv-personal-place h3{font-size:32px;line-height:1.1;letter-spacing:-.02em;margin:16px 0 26px}.pv-personal-board{padding:22px 14px;border-radius:9px;background:#eeeffc;color:#51498c;display:flex;align-items:center;justify-content:center;gap:12px;font-size:20px}.pv-personal-board>.fi{width:30px;height:30px}.pv-personal-place .pv-personal-caption{font-size:20px;line-height:1.55;margin-top:24px}

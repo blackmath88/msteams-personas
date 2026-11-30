@@ -33,6 +33,7 @@
 
   /* Returns the slide HTML, or null if the combination is not available. */
   function compose(vm, p, kind, principleMeta) {
+    if (kind === 'planner-placement') return root.PlannerViews.placement(vm);
     if (kind === 'collaboration') return root.CollaborationView.compose(vm);
     if (kind === 'workspace') return root.WorkspaceView.compose(vm, p);
     if (p.mode === 'prinzip') {
@@ -85,6 +86,13 @@
   /* Fit check: reports content that does not fit instead of silently cutting it. */
   function fitIssues(el) {
     var out = [];
+    el.querySelectorAll('.pv-content, .pv-day').forEach(function (c) {
+      if (c.scrollHeight > c.clientHeight + 2 || c.scrollWidth > c.clientWidth + 2) out.push('Planner: Ansicht oder Kalendertag ist zu dicht');
+    });
+    el.querySelectorAll('.pv-board').forEach(function (c) {
+      var box = c.getBoundingClientRect();
+      if (Array.from(c.querySelectorAll('.pv-card')).some(function (card) { return card.getBoundingClientRect().bottom > box.bottom + 1; })) out.push('Planner: Karten passen nicht vollständig ins Board');
+    });
     var collaboration = el.matches('.co-slide') ? el : el.querySelector('.co-slide');
     if (collaboration) {
       var slideBox = collaboration.getBoundingClientRect(), footer = collaboration.querySelector('.co-foot').getBoundingClientRect();

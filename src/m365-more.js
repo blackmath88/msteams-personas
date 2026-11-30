@@ -65,6 +65,7 @@
   }
   function planner(vm, o) {
     o = o || {};
+    if (vm.plannerView && root.PlannerViews) return root.PlannerViews.render(vm, o);
     var tasks = plannerTasks(vm), buckets = [];
     if (!vm.ai && !tasks.some(function (t) { return t.mark && !t.done; })) {
       var f = tasks.filter(function (t) { return !t.done; })[0];
@@ -128,12 +129,13 @@
     var dlg = '<div class="pt-scrim"></div><section class="pt-dlg"' + (t.id ? ' data-task-id="' + esc(t.id) + '"' : '') + ' aria-label="Aufgabendetails"><header class="pt-h"><span class="p-circ">' + (vm.project && t.done ? fi('check', null, true) : '') + '</span><h3>' + esc(t.title) + '</h3>' + mk(1, o.annot) + '<span class="pt-x">' + fi('more') + fi('x', null, true) + '</span></header>' +
       '<p class="pt-plan">' + esc(vm.team) + ' · Bucket <b>' + esc(t.bucket) + '</b></p>' +
       '<div class="pt-grid"><div><p class="s-k">Zugewiesen an</p><p class="pt-who">' + avatar(p, 28) + esc(short(p.name)) + '</p></div>' +
-        '<div><p class="s-k">Fortschritt</p><p>' + progress + '</p></div><div><p class="s-k">Priorität</p><p>Mittel</p></div>' +
+        '<div><p class="s-k">Fortschritt</p><p>' + progress + '</p></div><div><p class="s-k">Priorität</p><p>' + esc(t.priority && root.PlannerModel ? root.PlannerModel.PRIORITY[t.priority] : 'Mittel') + '</p></div>' +
         '<div><p class="s-k">Fälligkeitsdatum</p><p class="pt-due">' + fi('calendar') + esc(t.due) + '</p></div></div>' +
       '<p class="s-k">Notizen</p><p class="pt-notes">' + esc(d.notes) + '</p>' +
       '<p class="s-k">Checkliste ' + done + '/' + d.checklist.length + mk(2, o.annot) + '</p><ul class="pt-check">' + d.checklist.map(function (c) {
         return '<li class="' + (c[1] ? 'done' : '') + '"><span class="d-circ">' + (c[1] ? fi('check', null, true) : '') + '</span>' + esc(c[0]) + '</li>';
       }).join('') + '</ul>' +
+      (t.attachments && t.attachments.length ? '<p class="s-k">Anlagen</p><div class="pt-attachments">' + t.attachments.map(function (f) { return '<p>' + fi('attach') + esc(f.name) + '</p>'; }).join('') + '</div>' : '') +
       (cp ? '<p class="s-k">Kommentare</p><div class="pt-com">' + avatar(cp, 28) + '<p><b>' + esc(short(cp.name)) + '</b><br>' + esc(d.comment.text) + '</p></div>' : '') + '</section>';
     return base.replace(/<\/div>$/, dlg + '</div>');
   }

@@ -1,5 +1,9 @@
 # Current status
 
+## Planner extension, 2026-11-30 — branch for review
+
+`codex/planner-usecase-views` adds capability 8 Planner board/raster/calendar/charts, shared/personal plan context, house/Teams compositions and four fictional work patterns. See [concept and Module 3 placement](PLANNER-USE-CASES-2026-11-30.md), [gallery](planner-review/index.html) and [test/deployment handoff](PLANNER-VIEWS-HANDOFF.md). No original PPT edits, main merge or connected-MCP deployment is included. The independently developed account switcher remains a separate branch.
+
 Updated 2026-11-10. `main` is the integration branch for the viewer, portable projects, the CLI and the MCP server. PR #14 introduced the university collection; PR #15 adds the first administration/business reference pair and shared discovery.
 
 ## On branch `claude/kind-darwin-bs5cgr` (not merged)

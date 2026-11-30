@@ -1,0 +1,324 @@
+{
+  "format": "msteams-personas/component-manifest",
+  "manifestVersion": 1,
+  "rendererVersion": "v3",
+  "projectVersion": 1,
+  "capabilityVersion": 8,
+  "project": {
+    "id": "planner-team-meeting",
+    "title": "Teamsitzung: Pendenzen gemeinsam prüfen"
+  },
+  "componentVersion": 1,
+  "ok": true,
+  "stage": "done",
+  "scale": 1,
+  "durationMs": 1160,
+  "components": [
+    {
+      "index": 0,
+      "type": "planner.board",
+      "scene": "sc-main",
+      "view": "board",
+      "select": null,
+      "marks": false,
+      "reflowWidth": null,
+      "file": "c01-planner-team-meeting-sc-main-board.png",
+      "width": 1440,
+      "height": 810,
+      "bytes": 120516,
+      "excerpt": false,
+      "crop": [
+        0,
+        0,
+        1440,
+        810
+      ],
+      "anchors": [
+        {
+          "entity": "t-freigabe",
+          "kind": "task",
+          "box": [
+            0.1778,
+            0.3919,
+            0.2602,
+            0.1997
+          ]
+        },
+        {
+          "entity": "t-merkblatt",
+          "kind": "task",
+          "box": [
+            0.4505,
+            0.3919,
+            0.2602,
+            0.1639
+          ]
+        },
+        {
+          "entity": "t-kontakte",
+          "kind": "task",
+          "box": [
+            0.7231,
+            0.3919,
+            0.2602,
+            0.1624
+          ]
+        },
+        {
+          "entity": "t-protokoll",
+          "kind": "task",
+          "box": [
+            0.7231,
+            0.5692,
+            0.2602,
+            0.1624
+          ]
+        }
+      ],
+      "markers": [],
+      "text": {
+        "essentialPx": 17,
+        "minTextPt": 12,
+        "minPlacedWidthIn": 14.12
+      },
+      "context": "Planner · Campus: Team-Pendenzen",
+      "attribution": "Fiktives Beispiel · nachgebildete Oberfläche, kein Produkt von Microsoft",
+      "sha256": "183654d02a4b57a51ec7168ac07866d05f1d68bc17a21e0431207c39ef1be7f3"
+    },
+    {
+      "index": 1,
+      "type": "planner.board",
+      "scene": "sc-grid",
+      "view": "board",
+      "select": null,
+      "marks": false,
+      "reflowWidth": null,
+      "file": "c02-planner-team-meeting-sc-grid-board.png",
+      "width": 1440,
+      "height": 810,
+      "bytes": 117471,
+      "excerpt": false,
+      "crop": [
+        0,
+        0,
+        1440,
+        810
+      ],
+      "anchors": [
+        {
+          "entity": "t-merkblatt",
+          "kind": "task",
+          "box": [
+            0.1781,
+            0.3414,
+            0.8049,
+            0.0912
+          ]
+        },
+        {
+          "entity": "t-kontakte",
+          "kind": "task",
+          "box": [
+            0.1781,
+            0.4326,
+            0.8049,
+            0.0765
+          ]
+        },
+        {
+          "entity": "t-freigabe",
+          "kind": "task",
+          "box": [
+            0.1781,
+            0.5091,
+            0.8049,
+            0.0765
+          ]
+        },
+        {
+          "entity": "t-protokoll",
+          "kind": "task",
+          "box": [
+            0.1781,
+            0.5857,
+            0.8049,
+            0.0765
+          ]
+        }
+      ],
+      "markers": [],
+      "text": {
+        "essentialPx": 17,
+        "minTextPt": 12,
+        "minPlacedWidthIn": 14.12
+      },
+      "context": "Planner · Campus: Team-Pendenzen",
+      "attribution": "Fiktives Beispiel · nachgebildete Oberfläche, kein Produkt von Microsoft",
+      "sha256": "93264c0ae2528edec21064bfb6f4a58cb69ed36176064346685172c0cc291b8a"
+    },
+    {
+      "index": 2,
+      "type": "planner.board",
+      "scene": "sc-schedule",
+      "view": "board",
+      "select": null,
+      "marks": false,
+      "reflowWidth": null,
+      "file": "c03-planner-team-meeting-sc-schedule-board.png",
+      "width": 1440,
+      "height": 810,
+      "bytes": 104091,
+      "excerpt": false,
+      "crop": [
+        0,
+        0,
+        1440,
+        810
+      ],
+      "anchors": [
+        {
+          "entity": "t-kontakte",
+          "kind": "task",
+          "box": [
+            0.2968,
+            0.3958,
+            0.1072,
+            0.0477
+          ]
+        },
+        {
+          "entity": "t-merkblatt",
+          "kind": "task",
+          "box": [
+            0.5266,
+            0.3958,
+            0.1072,
+            0.0666
+          ]
+        },
+        {
+          "entity": "t-freigabe",
+          "kind": "task",
+          "box": [
+            0.6415,
+            0.3958,
+            0.1072,
+            0.0288
+          ]
+        }
+      ],
+      "markers": [],
+      "text": {
+        "essentialPx": 13,
+        "minTextPt": 12,
+        "minPlacedWidthIn": 18.46
+      },
+      "context": "Planner · Campus: Team-Pendenzen",
+      "attribution": "Fiktives Beispiel · nachgebildete Oberfläche, kein Produkt von Microsoft",
+      "sha256": "e74360556e32dfb047bd6d85e9ad54a33eea720ec7b64d10d531f9c64f695894"
+    },
+    {
+      "index": 3,
+      "type": "planner.board",
+      "scene": "sc-charts",
+      "view": "board",
+      "select": null,
+      "marks": false,
+      "reflowWidth": null,
+      "file": "c04-planner-team-meeting-sc-charts-board.png",
+      "width": 1440,
+      "height": 810,
+      "bytes": 90604,
+      "excerpt": false,
+      "crop": [
+        0,
+        0,
+        1440,
+        810
+      ],
+      "anchors": [],
+      "markers": [],
+      "text": {
+        "essentialPx": null,
+        "minTextPt": 12,
+        "minPlacedWidthIn": null
+      },
+      "context": "Planner · Campus: Team-Pendenzen",
+      "attribution": "Fiktives Beispiel · nachgebildete Oberfläche, kein Produkt von Microsoft",
+      "sha256": "d0c49b6cd36a997b4aac9463bb0ec11d7479c2dafa9147fd332caf1e070f0d1b"
+    },
+    {
+      "index": 4,
+      "type": "planner.board",
+      "scene": "sc-progress",
+      "view": "board",
+      "select": null,
+      "marks": false,
+      "reflowWidth": null,
+      "file": "c05-planner-team-meeting-sc-progress-board.png",
+      "width": 1440,
+      "height": 810,
+      "bytes": 120516,
+      "excerpt": false,
+      "crop": [
+        0,
+        0,
+        1440,
+        810
+      ],
+      "anchors": [
+        {
+          "entity": "t-freigabe",
+          "kind": "task",
+          "box": [
+            0.1778,
+            0.3919,
+            0.2602,
+            0.1997
+          ]
+        },
+        {
+          "entity": "t-merkblatt",
+          "kind": "task",
+          "box": [
+            0.4505,
+            0.3919,
+            0.2602,
+            0.1639
+          ]
+        },
+        {
+          "entity": "t-kontakte",
+          "kind": "task",
+          "box": [
+            0.7231,
+            0.3919,
+            0.2602,
+            0.1624
+          ]
+        },
+        {
+          "entity": "t-protokoll",
+          "kind": "task",
+          "box": [
+            0.7231,
+            0.5692,
+            0.2602,
+            0.1624
+          ]
+        }
+      ],
+      "markers": [],
+      "text": {
+        "essentialPx": 17,
+        "minTextPt": 12,
+        "minPlacedWidthIn": 14.12
+      },
+      "context": "Planner · Campus: Team-Pendenzen",
+      "attribution": "Fiktives Beispiel · nachgebildete Oberfläche, kein Produkt von Microsoft",
+      "sha256": "183654d02a4b57a51ec7168ac07866d05f1d68bc17a21e0431207c39ef1be7f3"
+    }
+  ],
+  "diagnostics": [],
+  "renderedAt": "2026-11-30T09:05:06.111Z"
+}

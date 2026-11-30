@@ -1,0 +1,304 @@
+{
+  "format": "msteams-personas/component-manifest",
+  "manifestVersion": 1,
+  "rendererVersion": "v3",
+  "projectVersion": 1,
+  "capabilityVersion": 8,
+  "project": {
+    "id": "planner-one-to-one",
+    "title": "1:1: Maras offene Teamaufgaben besprechen"
+  },
+  "componentVersion": 1,
+  "ok": true,
+  "stage": "done",
+  "scale": 1,
+  "durationMs": 1111,
+  "components": [
+    {
+      "index": 0,
+      "type": "planner.board",
+      "scene": "sc-main",
+      "view": "board",
+      "select": null,
+      "marks": false,
+      "reflowWidth": null,
+      "file": "c01-planner-one-to-one-sc-main-board.png",
+      "width": 1440,
+      "height": 810,
+      "bytes": 112303,
+      "excerpt": false,
+      "crop": [
+        0,
+        0,
+        1440,
+        810
+      ],
+      "anchors": [
+        {
+          "entity": "t-merkblatt",
+          "kind": "task",
+          "box": [
+            0.1778,
+            0.4043,
+            0.8056,
+            0.1624
+          ]
+        },
+        {
+          "entity": "t-workshop",
+          "kind": "task",
+          "box": [
+            0.1778,
+            0.5815,
+            0.8056,
+            0.1624
+          ]
+        },
+        {
+          "entity": "t-auswertung",
+          "kind": "task",
+          "box": [
+            0.1778,
+            0.7588,
+            0.8056,
+            0.1625
+          ]
+        }
+      ],
+      "markers": [],
+      "text": {
+        "essentialPx": 17,
+        "minTextPt": 12,
+        "minPlacedWidthIn": 14.12
+      },
+      "context": "Planner · Campus: Team-Pendenzen",
+      "attribution": "Fiktives Beispiel · nachgebildete Oberfläche, kein Produkt von Microsoft",
+      "sha256": "42e5c13fd6ab969cfd174969eca60fbe347aedfdcd2d952886f2b04fdc9e77ee"
+    },
+    {
+      "index": 1,
+      "type": "planner.board",
+      "scene": "sc-grid",
+      "view": "board",
+      "select": null,
+      "marks": false,
+      "reflowWidth": null,
+      "file": "c02-planner-one-to-one-sc-grid-board.png",
+      "width": 1440,
+      "height": 810,
+      "bytes": 117044,
+      "excerpt": false,
+      "crop": [
+        0,
+        0,
+        1440,
+        810
+      ],
+      "anchors": [
+        {
+          "entity": "t-merkblatt",
+          "kind": "task",
+          "box": [
+            0.1781,
+            0.3537,
+            0.8049,
+            0.0912
+          ]
+        },
+        {
+          "entity": "t-workshop",
+          "kind": "task",
+          "box": [
+            0.1781,
+            0.4449,
+            0.8049,
+            0.0912
+          ]
+        },
+        {
+          "entity": "t-auswertung",
+          "kind": "task",
+          "box": [
+            0.1781,
+            0.5361,
+            0.8049,
+            0.0912
+          ]
+        }
+      ],
+      "markers": [],
+      "text": {
+        "essentialPx": 17,
+        "minTextPt": 12,
+        "minPlacedWidthIn": 14.12
+      },
+      "context": "Planner · Campus: Team-Pendenzen",
+      "attribution": "Fiktives Beispiel · nachgebildete Oberfläche, kein Produkt von Microsoft",
+      "sha256": "b547196445fecfd557888cb467d10eabf5f36620906017613d74863aed3dd337"
+    },
+    {
+      "index": 2,
+      "type": "planner.board",
+      "scene": "sc-schedule",
+      "view": "board",
+      "select": null,
+      "marks": false,
+      "reflowWidth": null,
+      "file": "c03-planner-one-to-one-sc-schedule-board.png",
+      "width": 1440,
+      "height": 810,
+      "bytes": 107307,
+      "excerpt": false,
+      "crop": [
+        0,
+        0,
+        1440,
+        810
+      ],
+      "anchors": [
+        {
+          "entity": "t-kontakte",
+          "kind": "task",
+          "box": [
+            0.2968,
+            0.3958,
+            0.1072,
+            0.0477
+          ]
+        },
+        {
+          "entity": "t-merkblatt",
+          "kind": "task",
+          "box": [
+            0.5266,
+            0.3958,
+            0.1072,
+            0.0666
+          ]
+        },
+        {
+          "entity": "t-workshop",
+          "kind": "task",
+          "box": [
+            0.2968,
+            0.5111,
+            0.1072,
+            0.0666
+          ]
+        }
+      ],
+      "markers": [],
+      "text": {
+        "essentialPx": 13,
+        "minTextPt": 12,
+        "minPlacedWidthIn": 18.46
+      },
+      "context": "Planner · Campus: Team-Pendenzen",
+      "attribution": "Fiktives Beispiel · nachgebildete Oberfläche, kein Produkt von Microsoft",
+      "sha256": "2a8a94c7228f961162d6b46eea17f0fb6fb5bbd2fac629ae56a3f0e085a174e5"
+    },
+    {
+      "index": 3,
+      "type": "planner.board",
+      "scene": "sc-charts",
+      "view": "board",
+      "select": null,
+      "marks": false,
+      "reflowWidth": null,
+      "file": "c04-planner-one-to-one-sc-charts-board.png",
+      "width": 1440,
+      "height": 810,
+      "bytes": 96120,
+      "excerpt": false,
+      "crop": [
+        0,
+        0,
+        1440,
+        810
+      ],
+      "anchors": [],
+      "markers": [],
+      "text": {
+        "essentialPx": null,
+        "minTextPt": 12,
+        "minPlacedWidthIn": null
+      },
+      "context": "Planner · Campus: Team-Pendenzen",
+      "attribution": "Fiktives Beispiel · nachgebildete Oberfläche, kein Produkt von Microsoft",
+      "sha256": "5959d45a54d0970b069f47b4fba4ecab86cf5c8d015489543985f27166a49443"
+    },
+    {
+      "index": 4,
+      "type": "planner.board",
+      "scene": "sc-progress",
+      "view": "board",
+      "select": null,
+      "marks": false,
+      "reflowWidth": null,
+      "file": "c05-planner-one-to-one-sc-progress-board.png",
+      "width": 1440,
+      "height": 810,
+      "bytes": 121876,
+      "excerpt": false,
+      "crop": [
+        0,
+        0,
+        1440,
+        810
+      ],
+      "anchors": [
+        {
+          "entity": "t-workshop",
+          "kind": "task",
+          "box": [
+            0.1778,
+            0.3919,
+            0.2602,
+            0.1639
+          ]
+        },
+        {
+          "entity": "t-kontakte",
+          "kind": "task",
+          "box": [
+            0.1778,
+            0.5706,
+            0.2602,
+            0.1624
+          ]
+        },
+        {
+          "entity": "t-merkblatt",
+          "kind": "task",
+          "box": [
+            0.4505,
+            0.3919,
+            0.2602,
+            0.1639
+          ]
+        },
+        {
+          "entity": "t-auswertung",
+          "kind": "task",
+          "box": [
+            0.4505,
+            0.5706,
+            0.2602,
+            0.1639
+          ]
+        }
+      ],
+      "markers": [],
+      "text": {
+        "essentialPx": 17,
+        "minTextPt": 12,
+        "minPlacedWidthIn": 14.12
+      },
+      "context": "Planner · Campus: Team-Pendenzen",
+      "attribution": "Fiktives Beispiel · nachgebildete Oberfläche, kein Produkt von Microsoft",
+      "sha256": "072355be26095c58a9767e4d12f857cb98b2ac13a377dbf0f5b239ec44010d26"
+    }
+  ],
+  "diagnostics": [],
+  "renderedAt": "2026-11-30T09:05:09.980Z"
+}

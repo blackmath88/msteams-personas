@@ -87,7 +87,7 @@ function build() {
   }, async (filters) => { const c = getCatalogue(filters); return { content: json(c), structuredContent: c }; });
 
   server.registerTool('get_example', {
-    title: 'Example project', description: 'A complete valid example project. Choose tasks (default) workspace (map and app) or workspace-houses (overview and Teams comparison). Also municipal-opening-hours, service-appointment-change, weekly-meeting, shared-loop, grant-submission, event-handover, service-onboarding, peer-resource; discover context and sources with get_catalogue.',
+    title: 'Example project', description: 'A complete valid example project. Choose tasks (default) workspace (map and app) or workspace-houses (overview and Teams comparison). Also planner-placement (house/Teams, shared and personal plans), planner-team-meeting, planner-project, planner-one-to-one, planner-year, municipal-opening-hours, service-appointment-change, weekly-meeting, shared-loop, grant-submission, event-handover, service-onboarding, peer-resource; discover context and sources with get_catalogue.',
     inputSchema: z.object({ kind: z.enum(getCapabilities().examples).optional() }), annotations: { readOnlyHint: true }
   }, async ({ kind }) => { const p = getExample(kind); return { content: json(p), structuredContent: p }; });
 

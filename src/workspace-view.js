@@ -101,6 +101,7 @@
           cell('wp-room-label', c, '<span class="wp-room-icon">' + (on ? marker(2) : A.fi(roomIcon(c))) + '</span><span><strong>' + esc(c.name) + '</strong>' +
           (c.purpose ? '<small>' + esc(c.purpose) + '</small>' : '') + '</span>', false) +
           cell('wp-room-files' + (open ? ' wp-room-files-on' : ''), c, (open ? marker(3) : '') + cabinet(), true) +
+          (on && m && m.plannerPlan ? '<div class="wp-room-plan">' + A.fi('board') + '<span><small>Gemeinsame Aufgaben</small><strong>' + esc(m.plannerPlan.name) + '</strong></span>' + marker(3) + '</div>' : '') +
           (open && m ? drawer(m, interactive) : '') + '</li>';
       }).join('') + '</ul></div><div class="wp-foundation" aria-hidden="true"></div></section>';
   }
@@ -153,5 +154,5 @@
         '<p class="wp-guide-focus">' + esc(m.selected.kind === 'file' ? m.selected.name : params.tab === 'posts' && linked ? linked.file : m.active.purpose || '') + '</p></aside>') +
       '<p class="wp-foot">Fiktives Beispiel' + (isMap ? ' · Vereinfachte Übersicht' : ' · Nachgebildete Oberfläche') + '</p></div>';
   }
-  root.WorkspaceView = { compose: compose };
+  root.WorkspaceView = { compose: compose, house: house };
 })(window);

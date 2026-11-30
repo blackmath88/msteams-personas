@@ -1,0 +1,349 @@
+{
+  "format": "msteams-personas/project",
+  "projectVersion": 1,
+  "capabilityVersion": 8,
+  "meta": {
+    "id": "planner-team-meeting",
+    "title": "Teamsitzung: Pendenzen gemeinsam prüfen",
+    "organisation": "Universität Basel, fiktive Trainingsbeispiele",
+    "audience": "Mitarbeitende",
+    "goal": "Die Ansicht passend zur Arbeitsfrage wählen.",
+    "locale": "de-CH",
+    "fictional": true,
+    "source": {
+      "kind": "fictional",
+      "note": "Recherche und Quellen: docs/PLANNER-USE-CASES-2026-11-30.md"
+    },
+    "assumptions": [
+      "Fiktive Aufgaben und Termine; keine echten Personendaten.",
+      "Ansichten sind nachgebildet. Verfügbarkeit im eigenen Tenant prüfen."
+    ]
+  },
+  "people": [
+    {
+      "id": "mara",
+      "name": "Mara Conti",
+      "role": "Projektarbeit"
+    },
+    {
+      "id": "sophie",
+      "name": "Sophie Frei",
+      "role": "Teamleitung"
+    },
+    {
+      "id": "lea",
+      "name": "Lea Baumann",
+      "role": "Programmkoordination"
+    },
+    {
+      "id": "daniel",
+      "name": "Daniel Wyss",
+      "role": "Kommunikation"
+    },
+    {
+      "id": "regula",
+      "name": "Regula Aebi",
+      "role": "Lernangebote"
+    }
+  ],
+  "documents": [
+    {
+      "id": "d-arbeitsstand",
+      "name": "Merkblatt_neue_Mitarbeitende.docx"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t-merkblatt",
+      "title": "Merkblatt für neue Mitarbeitende aktualisieren"
+    },
+    {
+      "id": "t-kontakte",
+      "title": "Kontakte und Links im Merkblatt prüfen"
+    },
+    {
+      "id": "t-freigabe",
+      "title": "Merkblatt freigeben"
+    },
+    {
+      "id": "t-protokoll",
+      "title": "Beschlüsse der Teamsitzung verlinken"
+    }
+  ],
+  "states": [
+    {
+      "id": "before",
+      "label": "Aktueller Stand",
+      "tasks": {
+        "t-merkblatt": {
+          "owner": "mara",
+          "list": "plan",
+          "bucket": "Team-Pendenzen",
+          "dueDate": "2026-12-03",
+          "due": "03.12.",
+          "progress": "in-progress",
+          "priority": "important",
+          "notes": "Ergebnis vor der nächsten Besprechung im gemeinsamen Dokument nachführen.",
+          "checklist": [
+            {
+              "text": "Inhalt prüfen und ergänzen",
+              "done": false
+            },
+            {
+              "text": "Rückmeldung im Team einholen",
+              "done": false
+            }
+          ],
+          "comment": {
+            "by": "sophie",
+            "text": "Bitte den nächsten Klärungsschritt direkt bei der Aufgabe festhalten."
+          },
+          "documentIds": [
+            "d-arbeitsstand"
+          ],
+          "planId": "team-pendenzen"
+        },
+        "t-kontakte": {
+          "owner": "lea",
+          "list": "plan",
+          "bucket": "Team-Pendenzen",
+          "dueDate": "2026-12-01",
+          "due": "01.12.",
+          "progress": "completed",
+          "priority": "medium",
+          "planId": "team-pendenzen"
+        },
+        "t-freigabe": {
+          "owner": "sophie",
+          "list": "plan",
+          "bucket": "Team-Pendenzen",
+          "dueDate": "2026-12-04",
+          "due": "04.12.",
+          "progress": "not-started",
+          "priority": "medium",
+          "labels": [
+            "Freigabe nötig"
+          ],
+          "planId": "team-pendenzen"
+        },
+        "t-protokoll": {
+          "owner": "regula",
+          "list": "plan",
+          "bucket": "Team-Pendenzen",
+          "dueDate": "2026-11-27",
+          "due": "27.11.",
+          "progress": "completed",
+          "priority": "medium",
+          "planId": "team-pendenzen"
+        }
+      }
+    },
+    {
+      "id": "after",
+      "label": "Nach der Bearbeitung",
+      "tasks": {
+        "t-merkblatt": {
+          "owner": "mara",
+          "list": "plan",
+          "bucket": "Team-Pendenzen",
+          "dueDate": "2026-12-03",
+          "due": "03.12.",
+          "progress": "completed",
+          "priority": "important",
+          "notes": "Ergebnis vor der nächsten Besprechung im gemeinsamen Dokument nachführen.",
+          "checklist": [
+            {
+              "text": "Inhalt prüfen und ergänzen",
+              "done": false
+            },
+            {
+              "text": "Rückmeldung im Team einholen",
+              "done": false
+            }
+          ],
+          "comment": {
+            "by": "sophie",
+            "text": "Bitte den nächsten Klärungsschritt direkt bei der Aufgabe festhalten."
+          },
+          "documentIds": [
+            "d-arbeitsstand"
+          ],
+          "planId": "team-pendenzen"
+        },
+        "t-kontakte": {
+          "owner": "lea",
+          "list": "plan",
+          "bucket": "Team-Pendenzen",
+          "dueDate": "2026-12-01",
+          "due": "01.12.",
+          "progress": "completed",
+          "priority": "medium",
+          "planId": "team-pendenzen"
+        },
+        "t-freigabe": {
+          "owner": "sophie",
+          "list": "plan",
+          "bucket": "Team-Pendenzen",
+          "dueDate": "2026-12-04",
+          "due": "04.12.",
+          "progress": "not-started",
+          "priority": "medium",
+          "labels": [
+            "Freigabe nötig"
+          ],
+          "planId": "team-pendenzen"
+        },
+        "t-protokoll": {
+          "owner": "regula",
+          "list": "plan",
+          "bucket": "Team-Pendenzen",
+          "dueDate": "2026-11-27",
+          "due": "27.11.",
+          "progress": "completed",
+          "priority": "medium",
+          "planId": "team-pendenzen"
+        }
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "sc-main",
+      "profile": "planner",
+      "team": "Campus: Team-Pendenzen",
+      "state": "before",
+      "view": "board",
+      "groupBy": "progress",
+      "asOf": "2026-11-30",
+      "plan": "team-pendenzen",
+      "viewer": "mara"
+    },
+    {
+      "id": "sc-grid",
+      "profile": "planner",
+      "team": "Campus: Team-Pendenzen",
+      "state": "before",
+      "view": "grid",
+      "asOf": "2026-11-30",
+      "plan": "team-pendenzen",
+      "viewer": "mara"
+    },
+    {
+      "id": "sc-schedule",
+      "profile": "planner",
+      "team": "Campus: Team-Pendenzen",
+      "state": "before",
+      "view": "schedule",
+      "calendarMonth": "2026-12",
+      "asOf": "2026-11-30",
+      "plan": "team-pendenzen",
+      "viewer": "mara"
+    },
+    {
+      "id": "sc-charts",
+      "profile": "planner",
+      "team": "Campus: Team-Pendenzen",
+      "state": "before",
+      "view": "charts",
+      "asOf": "2026-11-30",
+      "plan": "team-pendenzen",
+      "viewer": "mara"
+    },
+    {
+      "id": "sc-detail",
+      "profile": "planner-task",
+      "team": "Campus: Team-Pendenzen",
+      "state": "before",
+      "task": "t-merkblatt",
+      "plan": "team-pendenzen",
+      "viewer": "mara"
+    },
+    {
+      "id": "sc-progress",
+      "profile": "planner",
+      "team": "Campus: Team-Pendenzen",
+      "state": "before",
+      "view": "board",
+      "groupBy": "progress",
+      "asOf": "2026-11-30",
+      "plan": "team-pendenzen",
+      "viewer": "mara"
+    }
+  ],
+  "slides": [
+    {
+      "id": "s-1",
+      "scene": "sc-main",
+      "title": "Teamsitzung: Pendenzen gemeinsam prüfen",
+      "presenterNotes": "Dieselben Aufgaben-IDs bleiben in allen Ansichten erhalten. Ein Wechsel der Ansicht erzeugt keine neuen Aufgaben. Termine sind ausdrücklich erfunden."
+    },
+    {
+      "id": "s-2",
+      "scene": "sc-grid",
+      "title": "Raster: Verantwortung und Termine",
+      "presenterNotes": "Dieselben Aufgaben-IDs bleiben in allen Ansichten erhalten. Ein Wechsel der Ansicht erzeugt keine neuen Aufgaben. Termine sind ausdrücklich erfunden."
+    },
+    {
+      "id": "s-3",
+      "scene": "sc-schedule",
+      "title": "Zeitplan: Fälligkeiten im Kalender",
+      "presenterNotes": "Dieselben Aufgaben-IDs bleiben in allen Ansichten erhalten. Ein Wechsel der Ansicht erzeugt keine neuen Aufgaben. Termine sind ausdrücklich erfunden."
+    },
+    {
+      "id": "s-4",
+      "scene": "sc-charts",
+      "title": "Diagramme: Stand gemeinsam prüfen",
+      "presenterNotes": "Dieselben Aufgaben-IDs bleiben in allen Ansichten erhalten. Ein Wechsel der Ansicht erzeugt keine neuen Aufgaben. Termine sind ausdrücklich erfunden."
+    },
+    {
+      "id": "s-5",
+      "scene": "sc-detail",
+      "title": "Aufgabe: Kontext und nächste Schritte",
+      "presenterNotes": "Dieselben Aufgaben-IDs bleiben in allen Ansichten erhalten. Ein Wechsel der Ansicht erzeugt keine neuen Aufgaben. Termine sind ausdrücklich erfunden."
+    },
+    {
+      "id": "s-6",
+      "scene": "sc-progress",
+      "title": "Board: Nach Fortschritt gruppiert",
+      "presenterNotes": "Dieselben Aufgaben-IDs bleiben in allen Ansichten erhalten. Ein Wechsel der Ansicht erzeugt keine neuen Aufgaben. Termine sind ausdrücklich erfunden."
+    }
+  ],
+  "workspace": {
+    "nodes": [
+      {
+        "id": "campus",
+        "kind": "team",
+        "name": "Campus & People Development",
+        "teamType": "ORG",
+        "members": [
+          "mara",
+          "sophie",
+          "lea",
+          "daniel",
+          "regula"
+        ]
+      },
+      {
+        "id": "organisation",
+        "kind": "channel",
+        "parent": "campus",
+        "name": "Interne Organisation"
+      },
+      {
+        "id": "organisation-files",
+        "kind": "storage",
+        "parent": "organisation",
+        "name": "Dateiablage"
+      }
+    ]
+  },
+  "plannerPlans": [
+    {
+      "id": "team-pendenzen",
+      "name": "Team-Pendenzen",
+      "scope": "group",
+      "root": "campus",
+      "channel": "organisation"
+    }
+  ]
+}
